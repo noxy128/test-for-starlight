@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="API Документация AI Tokens Platform">
+    <title>API Документация — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/docs.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link" aria-current="page">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link" aria-current="page">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <!-- Page Hero -->
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Хлебные крошки">
+                        <ol class="breadcrumb__list">
+                            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">API Документация</span></li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-hero__title">API Документация</h1>
+                    <p class="page-hero__description">Полная документация для интеграции с AI Tokens Platform. REST API, WebSocket, SDK и примеры кода.</p>
+                </div>
+            </section>
+            
+            <!-- Docs Layout -->
+            <section class="section">
+                <div class="container">
+                    <div class="layout layout--sidebar">
+                        <!-- Sidebar Navigation -->
+                        <aside class="layout__sidebar" aria-label="Навигация документации">
+                            <nav class="docs-nav" role="navigation">
+                                <div class="docs-nav__section">
+                                    <h3 class="docs-nav__section-title">Начало работы</h3>
+                                    <ul class="docs-nav__list">
+                                        <li><a href="#introduction" class="docs-nav__link">Введение</a></li>
+                                        <li><a href="#authentication" class="docs-nav__link">Аутентификация</a></li>
+                                        <li><a href="#rate-limits" class="docs-nav__link">Лимиты запросов</a></li>
+                                        <li><a href="#errors" class="docs-nav__link">Коды ошибок</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="docs-nav__section">
+                                    <h3 class="docs-nav__section-title">API Эндпоинты</h3>
+                                    <ul class="docs-nav__list">
+                                        <li><a href="#models" class="docs-nav__link">Модели</a></li>
+                                        <li><a href="#chat-completions" class="docs-nav__link">Chat Completions</a></li>
+                                        <li><a href="#embeddings" class="docs-nav__link">Embeddings</a></li>
+                                        <li><a href="#images" class="docs-nav__link">Генерация изображений</a></li>
+                                        <li><a href="#usage" class="docs-nav__link">Статистика использования</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="docs-nav__section">
+                                    <h3 class="docs-nav__section-title">SDK и инструменты</h3>
+                                    <ul class="docs-nav__list">
+                                        <li><a href="#python-sdk" class="docs-nav__link">Python SDK</a></li>
+                                        <li><a href="#javascript-sdk" class="docs-nav__link">JavaScript SDK</a></li>
+                                        <li><a href="#openapi" class="docs-nav__link">OpenAPI Spec</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="docs-nav__section">
+                                    <h3 class="docs-nav__section-title">Примеры</h3>
+                                    <ul class="docs-nav__list">
+                                        <li><a href="#examples-basic" class="docs-nav__link">Базовый запрос</a></li>
+                                        <li><a href="#examples-streaming" class="docs-nav__link">Стриминг ответов</a></li>
+                                        <li><a href="#examples-functions" class="docs-nav__link">Function Calling</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                            
+                            <div class="docs-sidebar-cta">
+                                <p>Нужен API ключ?</p>
+                                <a href="/dashboard.html#api-keys" class="btn btn--primary btn--block">Создать в дашборде</a>
+                            </div>
+                        </aside>
+                        
+                        <!-- Main Content -->
+                        <div class="layout__main">
+                            <article class="docs-content" id="docs-content">
+                                <!-- Introduction -->
+                                <section id="introduction" class="docs-section">
+                                    <h2>Введение</h2>
+                                    <p>AI Tokens Platform предоставляет унифицированный доступ к лучшим языковым моделям через простое REST API. Одна подписка или баланс токенов — доступ ко всем моделям.</p>
+                                    
+                                    <h3>Базовый URL</h3>
+                                    <div class="code-block">
+                                        <pre><code>https://api.ai-tokens.example/v1</code></pre>
+                                    </div>
+                                    
+                                    <h3>Версионирование</h3>
+                                    <p>API использует версионирование в URL. Текущая версия: <code>v1</code>. Изменения, ломающие обратную совместимость, будут выпускаться под новой версией.</p>
+                                    
+                                    <h3>Формат данных</h3>
+                                    <p>Все запросы и ответы используют <code>application/json</code> если не указано иное. Кодировка: UTF-8.</p>
+                                </section>
+                                
+                                <!-- Authentication -->
+                                <section id="authentication" class="docs-section">
+                                    <h2>Аутентификация</h2>
+                                    <p>Все запросы к API требуют аутентификации через API ключ. Ключ передается в заголовке <code>Authorization</code>.</p>
+                                    
+                                    <h3>Заголовок Authorization</h3>
+                                    <div class="code-block">
+                                        <pre><code>Authorization: Bearer sk_live_xxxxxxxxxxxxx</code></pre>
+                                    </div>
+                                    
+                                    <h3>Получение API ключа</h3>
+                                    <ol>
+                                        <li>Зарегистрируйтесь на платформе</li>
+                                        <li>Перейдите в <a href="/dashboard.html#api-keys">Дашборд → API ключи</a></li>
+                                        <li>Нажмите «Создать ключ»</li>
+                                        <li>Скопируйте ключ (он показывается только один раз!)</li>
+                                    </ol>
+                                    
+                                    <div class="alert alert--warning">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                        <strong>Безопасность:</strong> Храните ключ в безопасном месте. Не публикуйте его в клиентском коде, репозиториях или публичных ресурсах. Используйте переменные окружения.
+                                    </div>
+                                </section>
+                                
+                                <!-- Rate Limits -->
+                                <section id="rate-limits" class="docs-section">
+                                    <h2>Лимиты запросов</h2>
+                                    <p>API применяет лимиты для обеспечения стабильности сервиса:</p>
+                                    
+                                    <table class="docs-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Тариф</th>
+                                                <th>Запросов в минуту</th>
+                                                <th>Токенов в минуту</th>
+                                                <th>Параллельных запросов</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Free</td><td>20</td><td>10,000</td><td>2</td></tr>
+                                            <tr><td>Pro</td><td>100</td><td>100,000</td><td>10</td></tr>
+                                            <tr><td>Enterprise</td><td>500</td><td>1,000,000</td><td>50</td></tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <h3>Заголовки ответа</h3>
+                                    <p>Проверяйте заголовки для отслеживания лимитов:</p>
+                                    <div class="code-block">
+                                        <pre><code>X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 95
+X-RateLimit-Reset: 1699999999</code></pre>
+                                    </div>
+                                    
+                                    <p>При превышении лимита возвращается статус <code>429 Too Many Requests</code> с заголовком <code>Retry-After</code>.</p>
+                                </section>
+                                
+                                <!-- Errors -->
+                                <section id="errors" class="docs-section">
+                                    <h2>Коды ошибок</h2>
+                                    <p>API использует стандартные HTTP коды статуса и возвращает детальную информацию в теле ответа.</p>
+                                    
+                                    <table class="docs-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Код</th>
+                                                <th>Тип</th>
+                                                <th>Описание</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>400</td><td>invalid_request</td><td>Неверные параметры запроса</td></tr>
+                                            <tr><td>401</td><td>unauthorized</td><td>Недействительный или отсутствующий API ключ</td></tr>
+                                            <tr><td>403</td><td>forbidden</td><td>Недостаточно прав или превышен лимит тарифа</td></tr>
+                                            <tr><td>404</td><td>not_found</td><td>Ресурс не найден</td></tr>
+                                            <tr><td>422</td><td>validation_error</td><td>Ошибка валидации данных</td></tr>
+                                            <tr><td>429</td><td>rate_limit_exceeded</td><td>Превышен лимит запросов</td></tr>
+                                            <tr><td>500</td><td>server_error</td><td>Внутренняя ошибка сервера</td></tr>
+                                            <tr><td>503</td><td>service_unavailable</td><td>Сервис временно недоступен</td></tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <h3>Формат ошибки</h3>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "error": {
+    "type": "invalid_request",
+    "message": "Model 'gpt-4' not found",
+    "param": "model",
+    "code": "model_not_found"
+  }
+}</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <!-- Models -->
+                                <section id="models" class="docs-section">
+                                    <h2>Модели</h2>
+                                    <h3>Получение списка моделей</h3>
+                                    <div class="endpoint-badge">GET</div>
+                                    <code class="endpoint-url">/v1/models</code>
+                                    
+                                    <h4>Ответ</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "object": "list",
+  "data": [
+    {
+      "id": "gpt-4-turbo",
+      "object": "model",
+      "owned_by": "openai",
+      "permission": [],
+      "context_window": 128000,
+      "max_output_tokens": 4096,
+      "capabilities": ["chat", "function_calling", "vision"],
+      "pricing": {
+        "input_per_1k": 0.01,
+        "output_per_1k": 0.03
+      }
+    }
+  ]
+}</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <!-- Chat Completions -->
+                                <section id="chat-completions" class="docs-section">
+                                    <h2>Chat Completions</h2>
+                                    <p>Основной эндпоинт для генерации текста с использованием чат-моделей.</p>
+                                    
+                                    <div class="endpoint-badge">POST</div>
+                                    <code class="endpoint-url">/v1/chat/completions</code>
+                                    
+                                    <h3>Параметры</h3>
+                                    <table class="docs-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Параметр</th>
+                                                <th>Тип</th>
+                                                <th>Обязательный</th>
+                                                <th>Описание</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>model</td><td>string</td><td>Да</td><td>ID модели (например, <code>gpt-4-turbo</code>)</td></tr>
+                                            <tr><td>messages</td><td>array</td><td>Да</td><td>Массив сообщений диалога</td></tr>
+                                            <tr><td>temperature</td><td>number</td><td>Нет</td><td>0.0–2.0, креативность ответа (по умолч. 1.0)</td></tr>
+                                            <tr><td>max_tokens</td><td>integer</td><td>Нет</td><td>Максимум токенов в ответе</td></tr>
+                                            <tr><td>top_p</td><td>number</td><td>Нет</td><td>Альтернатива temperature (nucleus sampling)</td></tr>
+                                            <tr><td>stream</td><td>boolean</td><td>Нет</td><td>Потоковая передача (SSE)</td></tr>
+                                            <tr><td>tools</td><td>array</td><td>Нет</td><td>Определения функций для function calling</td></tr>
+                                            <tr><td>tool_choice</td><td>string/object</td><td>Нет</td><td>Управление вызовом инструментов</td></tr>
+                                            <tr><td>response_format</td><td>object</td><td>Нет</td><td>Формат ответа (например, <code>{"type": "json_object"}</code>)</td></tr>
+                                            <tr><td>seed</td><td>integer</td><td>Нет</td><td>Для детерминированных результатов</td></tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <h3>Пример запроса</h3>
+                                    <div class="code-block">
+                                        <pre><code>curl -X POST https://api.ai-tokens.example/v1/chat/completions \
+  -H "Authorization: Bearer sk_live_xxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4-turbo",
+    "messages": [
+      {"role": "system", "content": "Ты полезный ассистент."},
+      {"role": "user", "content": "Привет! Расскажи про квантовую физику кратко."}
+    ],
+    "temperature": 0.7,
+    "max_tokens": 500
+  }'</code></pre>
+                                    </div>
+                                    
+                                    <h3>Пример ответа</h3>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "id": "chatcmpl-abc123",
+  "object": "chat.completion",
+  "created": 1699999999,
+  "model": "gpt-4-turbo",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant",
+      "content": "Квантовая физика изучает поведение материи..."
+    },
+    "finish_reason": "stop"
+  }],
+  "usage": {
+    "prompt_tokens": 25,
+    "completion_tokens": 150,
+    "total_tokens": 175
+  }
+}</code></pre>
+                                    </div>
+                                    
+                                    <h3>Стриминг (stream: true)</h3>
+                                    <p>При <code>stream: true</code> ответ возвращается как Server-Sent Events (SSE):</p>
+                                    <div class="code-block">
+                                        <pre><code>data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","choices":[{"delta":{"content":"Квант"},"index":0}]}
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","choices":[{"delta":{"content":"товая"},"index":0}]}
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","choices":[{"delta":{},"index":0,"finish_reason":"stop"}]}
+data: [DONE]</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <!-- Embeddings -->
+                                <section id="embeddings" class="docs-section">
+                                    <h2>Embeddings</h2>
+                                    <p>Получение векторных представлений текста для поиска, кластеризации, классификации.</p>
+                                    
+                                    <div class="endpoint-badge">POST</div>
+                                    <code class="endpoint-url">/v1/embeddings</code>
+                                    
+                                    <h3>Параметры</h3>
+                                    <table class="docs-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Параметр</th>
+                                                <th>Тип</th>
+                                                <th>Обязательный</th>
+                                                <th>Описание</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>model</td><td>string</td><td>Да</td><td>ID модели эмбеддингов (например, <code>text-embedding-3-large</code>)</td></tr>
+                                            <tr><td>input</td><td>string/array</td><td>Да</td><td>Текст или массив текстов для векторизации</td></tr>
+                                            <tr><td>encoding_format</td><td>string</td><td>Нет</td><td><code>float</code> (по умолч.) или <code>base64</code></td></tr>
+                                            <tr><td>dimensions</td><td>integer</td><td>Нет</td><td>Количество измерений (для поддерживаемых моделей)</td></tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <h3>Пример</h3>
+                                    <div class="code-block">
+                                        <pre><code>curl -X POST https://api.ai-tokens.example/v1/embeddings \
+  -H "Authorization: Bearer sk_live_xxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "text-embedding-3-large",
+    "input": "Текст для получения эмбеддинга"
+  }'</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <!-- Images -->
+                                <section id="images" class="docs-section">
+                                    <h2>Генерация изображений</h2>
+                                    <p>Создание изображений по текстовому описанию (DALL-E, Stable Diffusion и др.)</p>
+                                    
+                                    <div class="endpoint-badge">POST</div>
+                                    <code class="endpoint-url">/v1/images/generations</code>
+                                    
+                                    <h3>Параметры</h3>
+                                    <table class="docs-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Параметр</th>
+                                                <th>Тип</th>
+                                                <th>Обязательный</th>
+                                                <th>Описание</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>prompt</td><td>string</td><td>Да</td><td>Описание изображения (макс. 4000 символов)</td></tr>
+                                            <tr><td>model</td><td>string</td><td>Нет</td><td>Модель (dall-e-3, dall-e-2, stable-diffusion-xl)</td></tr>
+                                            <tr><td>n</td><td>integer</td><td>Нет</td><td>Количество изображений (1–10, по умолч. 1)</td></tr>
+                                            <tr><td>size</td><td>string</td><td>Нет</td><td>Размер: <code>1024x1024</code>, <code>1792x1024</code>, <code>1024x1792</code></td></tr>
+                                            <tr><td>quality</td><td>string</td><td>Нет</td><td><code>standard</code> или <code>hd</code> (для DALL-E 3)</td></tr>
+                                            <tr><td>style</td><td>string</td><td>Нет</td><td><code>vivid</code> или <code>natural</code> (для DALL-E 3)</td></tr>
+                                            <tr><td>response_format</td><td>string</td><td>Нет</td><td><code>url</code> (по умолч.) или <code>b64_json</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+                                
+                                <!-- Usage -->
+                                <section id="usage" class="docs-section">
+                                    <h2>Статистика использования</h2>
+                                    <p>Получение информации о потреблении токенов и запросов.</p>
+                                    
+                                    <div class="endpoint-badge">GET</div>
+                                    <code class="endpoint-url">/v1/usage</code>
+                                    
+                                    <h3>Параметры запроса</h3>
+                                    <table class="docs-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Параметр</th>
+                                                <th>Тип</th>
+                                                <th>Описание</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>period</td><td>string</td><td><code>today</code>, <code>week</code>, <code>month</code>, <code>year</code> или <code>YYYY-MM-DD</code></td></tr>
+                                            <tr><td>model</td><td>string</td><td>Фильтр по модели (опционально)</td></tr>
+                                            <tr><td>group_by</td><td>string</td><td><code>day</code>, <code>model</code>, <code>none</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+                                
+                                <!-- Python SDK -->
+                                <section id="python-sdk" class="docs-section">
+                                    <h2>Python SDK</h2>
+                                    <h3>Установка</h3>
+                                    <div class="code-block">
+                                        <pre><code>pip install ai-tokens-sdk</code></pre>
+                                    </div>
+                                    
+                                    <h3>Быстрый старт</h3>
+                                    <div class="code-block">
+                                        <pre><code>from ai_tokens import AIClient
+
+client = AIClient(api_key="sk_live_xxxxx")
+
+# Chat completion
+response = client.chat.completions.create(
+    model="gpt-4-turbo",
+    messages=[
+        {"role": "user", "content": "Привет!"}
+    ]
+)
+print(response.choices[0].message.content)
+
+# Streaming
+for chunk in client.chat.completions.create(
+    model="gpt-4-turbo",
+    messages=[{"role": "user", "content": "Расскажи шутку"}],
+    stream=True
+):
+    if chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="", flush=True)
+
+# Embeddings
+embeddings = client.embeddings.create(
+    model="text-embedding-3-large",
+    input="Текст для векторизации"
+)</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <!-- JavaScript SDK -->
+                                <section id="javascript-sdk" class="docs-section">
+                                    <h2>JavaScript / TypeScript SDK</h2>
+                                    <h3>Установка</h3>
+                                    <div class="code-block">
+                                        <pre><code>npm install @ai-tokens/sdk
+# или
+yarn add @ai-tokens/sdk</code></pre>
+                                    </div>
+                                    
+                                    <h3>Использование</h3>
+                                    <div class="code-block">
+                                        <pre><code>import { AIClient } from '@ai-tokens/sdk';
+
+const client = new AIClient({ apiKey: 'sk_live_xxxxx' });
+
+// Chat completion
+const response = await client.chat.completions.create({
+  model: 'gpt-4-turbo',
+  messages: [{ role: 'user', content: 'Привет!' }]
+});
+console.log(response.choices[0].message.content);
+
+// Streaming
+for await (const chunk of client.chat.completions.create({
+  model: 'gpt-4-turbo',
+  messages: [{ role: 'user', content: 'Расскажи историю' }],
+  stream: true
+})) {
+  process.stdout.write(chunk.choices[0].delta.content || '');
+}
+
+// Embeddings
+const embeddings = await client.embeddings.create({
+  model: 'text-embedding-3-large',
+  input: 'Текст для векторизации'
+});</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <!-- OpenAPI -->
+                                <section id="openapi" class="docs-section">
+                                    <h2>OpenAPI Specification</h2>
+                                    <p>Полная спецификация API в формате OpenAPI 3.0:</p>
+                                    <div class="code-block">
+                                        <pre><code>https://api.ai-tokens.example/openapi.json</code></pre>
+                                    </div>
+                                    <p>Используйте для генерации клиентов, тестирования в Postman/Insomnia или создания документации.</p>
+                                </section>
+                                
+                                <!-- Examples -->
+                                <section id="examples-basic" class="docs-section">
+                                    <h2>Примеры</h2>
+                                    <h3>Базовый запрос (cURL)</h3>
+                                    <div class="code-block">
+                                        <pre><code>curl -X POST https://api.ai-tokens.example/v1/chat/completions \
+  -H "Authorization: Bearer sk_live_xxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4-turbo",
+    "messages": [
+      {"role": "system", "content": "Ты эксперт по Python."},
+      {"role": "user", "content": "Как прочитать файл в Python?"}
+    ],
+    "temperature": 0.3,
+    "max_tokens": 300
+  }'</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <section id="examples-streaming" class="docs-section">
+                                    <h3>Стриминг ответов (Python)</h3>
+                                    <div class="code-block">
+                                        <pre><code>import requests
+import json
+
+url = "https://api.ai-tokens.example/v1/chat/completions"
+headers = {
+    "Authorization": "Bearer sk_live_xxxxx",
+    "Content-Type": "application/json"
+}
+data = {
+    "model": "gpt-4-turbo",
+    "messages": [{"role": "user", "content": "Напиши стихотворение про ИИ"}],
+    "stream": True
+}
+
+with requests.post(url, headers=headers, json=data, stream=True) as response:
+    for line in response.iter_lines():
+        if line:
+            line = line.decode('utf-8')
+            if line.startswith('data: '):
+                data_str = line[6:]
+                if data_str == '[DONE]':
+                    break
+                try:
+                    chunk = json.loads(data_str)
+                    content = chunk['choices'][0]['delta'].get('content', '')
+                    if content:
+                        print(content, end='', flush=True)
+                except json.JSONDecodeError:
+                    pass</code></pre>
+                                    </div>
+                                </section>
+                                
+                                <section id="examples-functions" class="docs-section">
+                                    <h3>Function Calling</h3>
+                                    <div class="code-block">
+                                        <pre><code>curl -X POST https://api.ai-tokens.example/v1/chat/completions \
+  -H "Authorization: Bearer sk_live_xxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4-turbo",
+    "messages": [
+      {"role": "user", "content": "Какая погода в Москве?"}
+    ],
+    "tools": [{
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Получить текущую погоду",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {"type": "string", "description": "Название города"},
+            "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+          },
+          "required": ["city"]
+        }
+      }
+    }],
+    "tool_choice": "auto"
+  }'</code></pre>
+                                    </div>
+                                </section>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+    <script type="module" src="/static/js/pages/docs.js"></script>
+</body>
+</html>

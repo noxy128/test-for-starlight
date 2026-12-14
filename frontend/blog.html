@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Блог AI Tokens Platform — статьи об ИИ, гайды, новости">
+    <title>Блог — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/blog.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link" aria-current="page">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <a href="/dashboard.html#usage" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                Использование
+                            </a>
+                            <a href="/dashboard.html#api-keys" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                API ключи
+                            </a>
+                            <a href="/dashboard.html#subscription" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 12h12"/></svg>
+                                Подписка
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link" aria-current="page">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <!-- Page Hero -->
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Хлебные крошки">
+                        <ol class="breadcrumb__list">
+                            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">Блог</span></li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-hero__title">Блог</h1>
+                    <p class="page-hero__description">Статьи, гайды и новости о работе с ИИ моделями, промпт-инжиниринге и новых возможностях платформы</p>
+                </div>
+            </section>
+            
+            <!-- Blog Content -->
+            <section class="section">
+                <div class="container">
+                    <div class="layout layout--sidebar">
+                        <!-- Sidebar -->
+                        <aside class="layout__sidebar" aria-label="Фильтры блога">
+                            <div class="sidebar-widget">
+                                <h3 class="sidebar-widget__title">Категории</h3>
+                                <ul class="sidebar-widget__list" id="categories-list">
+                                    <li><a href="#" class="sidebar-widget__link sidebar-widget__link--active" data-category="">Все</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sidebar-widget">
+                                <h3 class="sidebar-widget__title">Популярные теги</h3>
+                                <div class="sidebar-widget__tags" id="tags-list">
+                                    <!-- Tags loaded by JS -->
+                                </div>
+                            </div>
+                            
+                            <div class="sidebar-widget">
+                                <h3 class="sidebar-widget__title">Авторы</h3>
+                                <ul class="sidebar-widget__list" id="authors-list">
+                                    <!-- Authors loaded by JS -->
+                                </ul>
+                            </div>
+                        </aside>
+                        
+                        <!-- Main Content -->
+                        <div class="layout__main">
+                            <!-- Featured Post -->
+                            <article class="blog-card blog-card--featured" id="featured-post" hidden>
+                                <!-- Rendered by JS -->
+                            </article>
+                            
+                            <!-- Posts Grid -->
+                            <div class="blog-preview__grid" id="posts-grid" role="list">
+                                <!-- Posts loaded by JS -->
+                            </div>
+                            
+                            <!-- Pagination -->
+                            <nav class="pagination" id="pagination" aria-label="Пагинация" hidden>
+                                <!-- Rendered by JS -->
+                            </nav>
+                            
+                            <!-- Empty State -->
+                            <div class="empty-state" id="empty-state" hidden>
+                                <svg class="empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                </svg>
+                                <h3 class="empty-state__title">Статьи не найдены</h3>
+                                <p class="empty-state__description">Попробуйте изменить фильтры или загляните позже</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                        <div class="footer__social">
+                            <a href="https://github.com" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                            <a href="https://twitter.com" class="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.69L1.244 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                            <a href="https://t.me" class="footer__social-link" aria-label="Telegram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 20.877c-.79.39-1.598.558-2.326.493-.668-.058-1.235-.333-1.544-.788l-.87-1.275-2.528-4.12c-.229-.38-.2-.915.117-1.212.34-.31.853-.51 1.34-.562.273-.028.618-.032.956.055 1.034.272 2.225.56 3.057.381.617-.13 1.19-.382 1.763-.623.909-.38 1.784-.97 2.537-1.425.796-.48 1.668-.956 2.438-1.21.809-.268 1.525-.426 2.207-.488.677-.06 1.306-.018 1.852.131.64.17 1.28.396 1.77.666.56.31 1.085.72 1.485 1.176.4.454.64 1.042.764 1.607.136.617.107 1.19-.108 1.733-.21.52-.536.98-.986 1.32-.395.302-.81.58-1.246.797-.435.215-.87.394-1.305.51-.472.117-.96.167-1.432.152-.508-.017-.997-.103-1.482-.265-.425-.137-.863-.312-1.272-.493-.42-.187-.84-.356-1.288-.506-.456-.152-.918-.29-1.37-.41-.49-.128-.974-.22-1.45-.278zM9.776 8.29c-.847-.125-1.56-.36-2.167-.682-.627-.33-1.17-.71-1.617-1.152-.567-.565-.85-1.176-.85-1.842 0-.667.283-1.278.85-1.844.447-.442 1.04-.822 1.667-1.152.607-.322 1.32-.558 2.167-.682.868-.127 1.678-.16 2.57-.12.89.04 1.755.18 2.502.507.747.327 1.35.786 1.815 1.293.465.507.697 1.062.697 1.68 0 .618-.232 1.173-.697 1.68-.465.507-1.068.966-1.815 1.293-.747.327-1.612.467-2.502.507-.892.04-1.702.007-2.57-.12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                                <li><a href="/status.html" class="footer__nav-link">Статус сервиса</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/careers.html" class="footer__nav-link">Карьера</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/affiliate.html" class="footer__nav-link">Партнерская программа</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                                <li><a href="/security.html" class="footer__nav-link">Безопасность</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                    <div class="footer__badges">
+                        <span class="footer__badge">GDPR Ready</span>
+                        <span class="footer__badge">SOC 2</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+    <script type="module" src="/static/js/pages/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Условия использования AI Tokens Platform">
+    <title>Условия использования — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/template.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <!-- Page Hero -->
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Хлебные крошки">
+                        <ol class="breadcrumb__list">
+                            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">Условия использования</span></li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-hero__title">Условия использования</h1>
+                    <p class="page-hero__description">Правила использования платформы AI Tokens Platform. Пожалуйста, внимательно ознакомьтесь перед регистрацией.</p>
+                </div>
+            </section>
+            
+            <!-- Legal Content -->
+            <section class="section">
+                <div class="container container--narrow">
+                    <article class="legal-content">
+                        <p class="effective-date">Последнее обновление: 15 января 2024 года. Версия 1.2</p>
+                        
+                        <section>
+                            <h2>1. Общие положения</h2>
+                            <p>Настоящие Условия использования (далее — «Условия») регулируют отношения между ООО «Ай Токенс Платформ» (далее — «Компания», «Мы», «Наш») и пользователями (далее — «Вы», «Пользователь») платформы AI Tokens Platform (далее — «Платформа», «Сервис»).</p>
+                            <p>Регистрируясь и используя Платформу, Вы подтверждаете, что прочитали, поняли и согласны соблюдать настоящие Условия. Если Вы не согласны с какими-либо положениями, пожалуйста, не используйте Сервис.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>2. Описание сервиса</h2>
+                            <p>AI Tokens Platform предоставляет унифицированный API для доступа к большим язычным моделям (LLM) от различных провайдеров (OpenAI, Anthropic, Meta, Mistral, Google и др.). Сервис включает:</p>
+                            <ul>
+                                <li>Единый REST API и SDK для интеграции</li>
+                                <li>Маршрутизацию запросов, балансировку нагрузки и автоматический фоллбек</li>
+                                <li>Мониторинг использования, аналитику и биллинг</li>
+                                <li>Управление API ключами, лимитами и правами доступа</li>
+                            </ul>
+                            <p>Мы не являемся разработчиками базовых моделей и не несем ответственности за их качество, точность или соответствие каким-либо целям.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>3. Регистрация и аккаунт</h2>
+                            <ul>
+                                <li>Для использования Платформы необходимо создать аккаунт, указав достоверные данные.</li>
+                                <li>Вы несете ответственность за сохранность учетных данных и все действия, совершенные от Вашего аккаунта.</li>
+                                <li>Один Пользователь может иметь только один аккаунт. Множественные аккаунты для обхода лимитов запрещены.</li>
+                                <li>Мы имеем право отказать в регистрации или заблокировать аккаунт при нарушении Условий.</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>4. Тарифы и оплата</h2>
+                            <ul>
+                                <li><strong>Подписка:</strong> ежемесячная плата за пакет токенов. Неиспользованные токены не переносятся на следующий месяц (если иное не указано в тарифе).</li>
+                                <li><strong>Pay-as-you-go:</strong> оплата за фактически использованные токены. Баланс пополняется заранее.</li>
+                                <li>Цены указаны в USD. Окончательная сумма в рублях рассчитывается по курсу ЦБ РФ на день списания.</li>
+                                <li>Возврат средств возможен только при технических сбоях с нашей стороны (подтвержденных логами) в течение 14 дней с момента оплаты.</li>
+                                <li>При отмене подписки доступ сохраняется до конца оплаченного периода. Автопродление отключается.</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>5. Лимиты и квоты</h2>
+                            <p>Каждый тариф имеет лимиты на количество запросов в минуту (RPM), в день (RPD) и одновременных соединений. Превышение лимитов возвращает ошибку HTTP 429. Для повышения лимитов обратитесь в поддержку или перейдите на более высокий тариф.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>6. Допустимое использование</h2>
+                            <p>Запрещается использовать Платформу для:</p>
+                            <ul>
+                                <li>Генерации незаконного, вредоносного, экстремистского контента</li>
+                                <li>Спама, фишинга, мошенничества, нарушения интеллектуальной собственности</li>
+                                <li>Обхода систем безопасности, реверс-инжиниринга моделей</li>
+                                <li>Создания конкурентных сервисов на базе нашего API без согласия</li>
+                                <li>Автоматизированного сбора данных (скрапинг) нашего интерфейса</li>
+                                <li>Нарушения законов РФ и международного права</li>
+                            </ul>
+                            <p>При выявлении нарушений мы имеем право немедленно приостановить доступ без возврата средств.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>7. Интеллектуальная собственность</h2>
+                            <ul>
+                                <li>Все права на Платформу, бренд, код, документацию принадлежат Компании.</li>
+                                <li>Результаты генерации (выходные данные моделей) принадлежат Вам в рамках прав провайдеров моделей.</li>
+                                <li>Вы предоставляете нам лицензию на обработку Ваших входных данных для оказания Сервиса.</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>8. Конфиденциальность и данные</h2>
+                            <p>Обработка персональных данных регулируется <a href="/privacy.html">Политикой конфиденциальности</a>. Ключевые моменты:</p>
+                            <ul>
+                                <li>Мы не обучаем модели на Ваших данных</li>
+                                <li>Данные запросов хранятся до 30 дней для биллинга и отладки</li>
+                                <li>Вы можете запросить удаление данных в любой момент</li>
+                                <li>Для B2B клиентов доступен DPA (Data Processing Addendum)</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>9. Гарантии и ограничение ответственности</h2>
+                            <ul>
+                                <li>Сервис предоставляется «как есть» (AS IS) без гарантий бесперебойной работы.</li>
+                                <li>Мы не гарантируем точность, полноту или пригодность ответов моделей для каких-либо целей.</li>
+                                <li>Наша ответственность ограничена суммой, уплаченной Вами за последние 3 месяца использования.</li>
+                                <li>Мы не несем ответственности за косвенные убытки, упущенную выгоду, потерю данных.</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>10. Изменение условий</h2>
+                            <p>Мы можем обновлять Условия. О существенных изменениях уведомим по email за 30 дней. Продолжение использования после вступления изменений в силу означает их принятие.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>11. Расторжение</h2>
+                            <p>Вы можете удалить аккаунт в настройках дашборда в любой момент. Мы можем расторгнуть Условия при нарушении с уведомлением за 7 дней (или сразу — при критических нарушениях).</p>
+                        </section>
+                        
+                        <section>
+                            <h2>12. Применимое право и споры</h2>
+                            <p>Условия регулируются законом РФ. Споры разрешаются переговорами, при неудаче — в Арбитражном суде города Москвы.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>13. Контакты</h2>
+                            <p>Вопросы по Условиям: <a href="mailto:legal@ai-tokens.example">legal@ai-tokens.example</a></p>
+                            <p>Юридический адрес: г. Москва, ул. Примерная, д. 1, офис 100. ИНН 7700000000, ОГРН 1007700000000</p>
+                        </section>
+                    </article>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

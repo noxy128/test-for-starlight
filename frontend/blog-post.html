@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Статья блога AI Tokens Platform">
+    <title id="post-title">Загрузка... — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/blog-post.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link" aria-current="page">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link" aria-current="page">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Хлебные крошки" style="padding: var(--space-6) 0;">
+                <div class="container">
+                    <ol class="breadcrumb__list">
+                        <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                        <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                        <li class="breadcrumb__item"><a href="/blog.html" class="breadcrumb__link">Блог</a></li>
+                        <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                        <li class="breadcrumb__item"><span class="breadcrumb__current" id="breadcrumb-title" aria-current="page">Загрузка...</span></li>
+                    </ol>
+                </div>
+            </nav>
+            
+            <!-- Article -->
+            <article class="section" id="post-article" style="padding-bottom: var(--space-20);">
+                <div class="container container--narrow">
+                    <header class="post-header" style="margin-bottom: var(--space-10);">
+                        <div class="post-meta" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            <span class="post-category" id="post-category" style="font-weight: var(--font-weight-medium); color: var(--color-text-brand);"></span>
+                            <span class="post-read-time" id="post-read-time"></span>
+                        </div>
+                        <h1 class="post-title" id="post-title-main" style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); letter-spacing: -0.02em; line-height: var(--line-height-tight); margin-bottom: var(--space-4);">Загрузка статьи...</h1>
+                        <div class="post-author" style="display: flex; align-items: center; gap: var(--space-3);">
+                            <div class="avatar avatar--lg" id="post-author-avatar">A</div>
+                            <div>
+                                <div class="post-author-name" id="post-author-name" style="font-weight: var(--font-weight-semibold);"></div>
+                                <time class="post-date" id="post-date" style="font-size: var(--font-size-sm); color: var(--color-text-secondary);"></time>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <figure class="post-cover" id="post-cover" hidden style="margin: 0 0 var(--space-10); border-radius: var(--radius-xl); overflow: hidden;">
+                        <img id="post-cover-img" src="" alt="" style="width: 100%; height: auto;">
+                    </figure>
+                    
+                    <div class="post-content" id="post-content" style="font-size: var(--font-size-lg); line-height: var(--line-height-relaxed); color: var(--color-text-primary);">
+                        <!-- Content rendered by JS -->
+                    </div>
+                    
+                    <footer class="post-footer" style="margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--color-border-light);">
+                        <div class="post-tags" id="post-tags" style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6);">
+                            <!-- Tags rendered by JS -->
+                        </div>
+                        <div class="post-share" style="display: flex; align-items: center; gap: var(--space-3);">
+                            <span style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">Поделиться:</span>
+                            <button class="btn btn--ghost btn--sm" id="share-twitter" aria-label="Поделиться в Twitter">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.69L1.244 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </button>
+                            <button class="btn btn--ghost btn--sm" id="share-telegram" aria-label="Поделиться в Telegram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 20.877c-.79.39-1.598.558-2.326.493-.668-.058-1.235-.333-1.544-.788l-.87-1.275-2.528-4.12c-.229-.38-.2-.915.117-1.212.34-.31.853-.51 1.34-.562.273-.028.618-.032.956.055 1.034.272 2.225.56 3.057.381.617-.13 1.19-.382 1.763-.623.909-.38 1.784-.97 2.537-1.425.796-.48 1.668-.956 2.438-1.21.809-.268 1.525-.426 2.207-.488.677-.06 1.306-.018 1.852.131.64.17 1.28.396 1.77.666.56.31 1.085.72 1.485 1.176.4.454.64 1.042.764 1.607.136.617.107 1.19-.108 1.733-.21.52-.536.98-.986 1.32-.395.302-.81.58-1.246.797-.435.215-.87.394-1.305.51-.472.117-.96.167-1.432.152-.508-.017-.997-.103-1.482-.265-.425-.137-.863-.312-1.272-.493-.42-.187-.84-.356-1.288-.506-.456-.152-.918-.29-1.37-.41-.49-.128-.974-.22-1.45-.278zM9.776 8.29c-.847-.125-1.56-.36-2.167-.682-.627-.33-1.17-.71-1.617-1.152-.567-.565-.85-1.176-.85-1.842 0-.667.283-1.278.85-1.844.447-.442 1.04-.822 1.667-1.152.607-.322 1.32-.558 2.167-.682.868-.127 1.678-.16 2.57-.12.89.04 1.755.18 2.502.507.747.327 1.35.786 1.815 1.293.465.507.697 1.062.697 1.68 0 .618-.232 1.173-.697 1.68-.465.507-1.068.966-1.815 1.293-.747.327-1.612.467-2.502.507-.892.04-1.702.007-2.57-.12z"/></svg>
+                            </button>
+                            <button class="btn btn--ghost btn--sm" id="share-linkedin" aria-label="Поделиться в LinkedIn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            </button>
+                            <button class="btn btn--ghost btn--sm" id="share-copy" aria-label="Скопировать ссылку">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </button>
+                        </div>
+                    </footer>
+                </div>
+            </article>
+            
+            <!-- Related Posts -->
+            <section class="section" style="background-color: var(--color-bg-secondary); border-top: 1px solid var(--color-border-light);">
+                <div class="container container--narrow">
+                    <h2 class="section-header__title" style="text-align: center; margin-bottom: var(--space-8);">Похожие статьи</h2>
+                    <div class="blog-preview__grid" id="related-posts" role="list">
+                        <!-- Related posts loaded by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+    <script type="module" src="/static/js/pages/blog-post.js"></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Подробное руководство по AI Tokens Platform">
+    <title>Гайд — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/template.css">
+    <link rel="stylesheet" href="/static/css/pages/blog-post.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <div class="blog-post-layout">
+                <aside class="blog-post-sidebar" aria-label="Оглавление">
+                    <nav class="toc" aria-label="Оглавление статьи">
+                        <h3 class="toc__title">Содержание</h3>
+                        <ul class="toc__list" id="toc-list"></ul>
+                    </nav>
+                </aside>
+                
+                <article class="blog-post-content">
+                    <header class="blog-post-header">
+                        <nav class="breadcrumb" aria-label="Хлебные крошки">
+                            <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                                <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                                <li class="breadcrumb__item"><a href="/guides.html" class="breadcrumb__link">Гайды</a></li>
+                                <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                                <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page" id="guide-title">Загрузка...</span></li>
+                            </ol>
+                        </nav>
+                        
+                        <div class="blog-post-meta">
+                            <span class="blog-post-category" id="guide-category">Гайд</span>
+                            <time class="blog-post-date" id="guide-date" datetime=""></time>
+                            <span class="blog-post-read-time" id="guide-read-time"></span>
+                        </div>
+                        
+                        <h1 class="blog-post-title" id="guide-heading">Загрузка...</h1>
+                        
+                        <div class="blog-post-author">
+                            <div class="avatar avatar--md" id="guide-avatar"></div>
+                            <div class="blog-post-author-info">
+                                <span class="blog-post-author-name" id="guide-author">Команда AI Tokens</span>
+                                <span class="blog-post-author-role">Технические писатели</span>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <div class="blog-post-cover" id="guide-cover"></div>
+                    
+                    <div class="blog-post-body" id="guide-content">
+                        <div class="skeleton skeleton--text" style="--lines: 5;"></div>
+                    </div>
+                    
+                    <footer class="blog-post-footer">
+                        <div class="blog-post-share">
+                            <span class="blog-post-share-label">Поделиться</span>
+                            <div class="blog-post-share-buttons">
+                                <button class="share-btn share-btn--twitter" data-platform="twitter" aria-label="Поделиться в Twitter">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                                </button>
+                                <button class="share-btn share-btn--linkedin" data-platform="linkedin" aria-label="Поделиться в LinkedIn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                                </button>
+                                <button class="share-btn share-btn--copy" data-platform="copy" aria-label="Скопировать ссылку">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-post-tags" id="guide-tags"></div>
+                    </footer>
+                </article>
+                
+                <aside class="blog-post-sidebar blog-post-sidebar--related" aria-label="Похожие гайды">
+                    <h3 class="sidebar-title">Другие гайды</h3>
+                    <ul class="related-posts" id="related-guides">
+                        <li class="skeleton skeleton--text" style="--lines: 2;"></li>
+                        <li class="skeleton skeleton--text" style="--lines: 2;"></li>
+                        <li class="skeleton skeleton--text" style="--lines: 2;"></li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+    <script type="module" src="/static/js/pages/blog-post.js"></script>
+    <script>
+        // Guide data
+        const guidesData = {
+            'quick-start': {
+                title: 'Быстрый старт: первый запрос за 5 минут',
+                category: 'Начало работы',
+                date: '2024-01-15',
+                readTime: '5 мин',
+                author: 'Команда AI Tokens',
+                coverGradient: 'linear-gradient(135deg, var(--color-brand-500), var(--color-brand-700))',
+                tags: ['API', 'Начало работы', 'REST'],
+                content: `
+                    <p>Добро пожаловать в AI Tokens Platform! Это руководство проведет вас через процесс создания аккаунта, получения API ключа и выполнения первого запроса к языковой модели.</p>
+                    
+                    <h2>Шаг 1: Регистрация</h2>
+                    <p>Перейдите на <a href="/register.html">страницу регистрации</a> и создайте аккаунт. Вы можете зарегистрироваться по email или использовать OAuth (Google, GitHub). После подтверждения email вы попадете в дашборд.</p>
+                    
+                    <h2>Шаг 2: Создание API ключа</h2>
+                    <p>В дашборе перейдите во вкладку <strong>API Keys</strong> и нажмите <strong>Create New Key</strong>.</p>
+                    <div class="code-block">
+                        <pre><code># Название ключа: "My First App"
+# Описание: "Development key for testing"
+# Ограничения: оставьте пустыми для разработки</code></pre>
+                    </div>
+                    <p class="alert alert--warning">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <strong>Важно:</strong> Сохраните ключ сразу после создания — он показывается только один раз!
+                    </p>
+                    
+                    <h2>Шаг 3: Первый запрос (cURL)</h2>
+                    <p>Выполните простой запрос к эндпоинту chat completions:</p>
+                    <div class="code-block">
+                        <pre><code>curl -X POST https://api.ai-tokens.example/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4o-mini",
+    "messages": [
+      {"role": "user", "content": "Привет! Расскажи шутку про программистов."}
+    ],
+    "max_tokens": 100
+  }'</code></pre>
+                    </div>
+                    
+                    <h2>Шаг 4: Разбор ответа</h2>
+                    <p>Успешный ответ будет выглядеть так:</p>
+                    <div class="code-block">
+                        <pre><code>{
+  "id": "chatcmpl-abc123",
+  "object": "chat.completion",
+  "created": 1705312000,
+  "model": "gpt-4o-mini",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant",
+      "content": "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25!"
+    },
+    "finish_reason": "stop"
+  }],
+  "usage": {
+    "prompt_tokens": 20,
+    "completion_tokens": 25,
+    "total_tokens": 45
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h2>Следующие шаги</h2>
+                    <ul>
+                        <li>Изучите <a href="/docs.html">полную документацию API</a></li>
+                        <li>Попробуйте <a href="/guide-detail.html?slug=python-sdk">Python SDK</a> для более удобной работы</li>
+                        <li>Настройте <a href="/guide-detail.html?slug=cost-optimization">мониторинг затрат</a></li>
+                        <li>Ознакомьтесь с <a href="/guide-detail.html?slug=security-best-practices">лучшими практиками безопасности</a></li>
+                    </ul>
+                    
+                    <p>Поздравляем! Вы сделали свой первый запрос к AI Tokens Platform. 🎉</p>
+                `
+            },
+            'python-sdk': {
+                title: 'Интеграция Python SDK',
+                category: 'SDK',
+                date: '2024-01-20',
+                readTime: '10 мин',
+                author: 'Команда AI Tokens',
+                coverGradient: 'linear-gradient(135deg, var(--color-success-500), var(--color-success-700))',
+                tags: ['Python', 'SDK', 'Async'],
+                content: `
+                    <p>Официальный Python SDK предоставляет удобный интерфейс для работы с API, включая асинхронную поддержку, автоматическую обработку ошибок и стриминг.</p>
+                    
+                    <h2>Установка</h2>
+                    <div class="code-block">
+                        <pre><code>pip install ai-tokens-sdk</code></pre>
+                    </div>
+                    
+                    <h2>Базовое использование</h2>
+                    <div class="code-block">
+                        <pre><code>from ai_tokens import AsyncClient
+import asyncio
+
+async def main():
+    client = AsyncClient(api_key="your-api-key")
+    
+    response = await client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Привет!"}],
+        max_tokens=100
+    )
+    
+    print(response.choices[0].message.content)
+
+asyncio.run(main())</code></pre>
+                    </div>
+                    
+                    <h2>Стриминг ответов</h2>
+                    <p>Для получения ответа по частям (как в ChatGPT) используйте параметр <code>stream=True</code>:</p>
+                    <div class="code-block">
+                        <pre><code>async def stream_example():
+    client = AsyncClient(api_key="your-api-key")
+    
+    stream = await client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Напиши стихотворение про код"}],
+        stream=True
+    )
+    
+    async for chunk in stream:
+        if chunk.choices[0].delta.content:
+            print(chunk.choices[0].delta.content, end="", flush=True)
+
+asyncio.run(stream_example())</code></pre>
+                    </div>
+                    
+                    <h2>Обработка ошибок</h2>
+                    <div class="code-block">
+                        <pre><code>from ai_tokens import AsyncClient, APIError, RateLimitError, AuthenticationError
+
+async def robust_request():
+    client = AsyncClient(api_key="your-api-key")
+    
+    try:
+        response = await client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": "Тест"}]
+        )
+    except AuthenticationError:
+        print("Неверный API ключ")
+    except RateLimitError as e:
+        print(f"Лимит превышен. Повторите через {e.retry_after} сек")
+    except APIError as e:
+        print(f"Ошибка API: {e.message}")</code></pre>
+                    </div>
+                    
+                    <h2>Конфигурация клиента</h2>
+                    <div class="code-block">
+                        <pre><code>client = AsyncClient(
+    api_key="your-api-key",
+    base_url="https://api.ai-tokens.example/v1",  # Опционально
+    timeout=30.0,
+    max_retries=3,
+    default_headers={"X-Custom-Header": "value"}
+)</code></pre>
+                    </div>
+                `
+            },
+            'cost-optimization': {
+                title: 'Оптимизация затрат на токены',
+                category: 'Оптимизация',
+                date: '2024-02-01',
+                readTime: '8 мин',
+                author: 'Команда AI Tokens',
+                coverGradient: 'linear-gradient(135deg, var(--color-warning-500), var(--color-warning-700))',
+                tags: ['Cost', 'Optimization', 'Tokens'],
+                content: `
+                    <p>Эффективное управление затратами — ключ к устойчивому использованию ИИ в продакшене. Вот проверенные стратегии.</p>
+                    
+                    <h2>1. Выбор правильной модели</h2>
+                    <p>Не всегда нужна самая мощная модель. Для простых задач (классификация, извлечение сущностей, форматирование) дешевые модели работают так же хорошо:</p>
+                    <table class="docs-table">
+                        <thead>
+                            <tr><th>Задача</th><th>Рекомендуемая модель</th><th>Стоимость (1M токенов)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Простая классификация</td><td>gpt-4o-mini / llama-3.1-8b</td><td>$0.15 / $0.05</td></tr>
+                            <tr><td>Суммаризация</td><td>gpt-4o-mini / claude-3-haiku</td><td>$0.15 / $0.25</td></tr>
+                            <tr><td>Генерация кода</td><td>gpt-4o / claude-3.5-sonnet</td><td>$5.00 / $3.00</td></tr>
+                            <tr><td>Сложное рассуждение</td><td>gpt-4o / claude-3.5-sonnet</td><td>$5.00 / $3.00</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h2>2. Кэширование ответов</h2>
+                    <p>Многие запросы повторяются. Используйте Redis или in-memory кэш:</p>
+                    <div class="code-block">
+                        <pre><code>import hashlib
+import json
+import redis
+
+cache = redis.Redis()
+
+def get_cache_key(messages, model, params):
+    data = json.dumps({"messages": messages, "model": model, **params}, sort_keys=True)
+    return f"ai_tokens:{hashlib.sha256(data.encode()).hexdigest()[:16]}"
+
+async def cached_completion(client, messages, model, **params):
+    key = get_cache_key(messages, model, params)
+    cached = cache.get(key)
+    if cached:
+        return json.loads(cached)
+    
+    response = await client.chat.completions.create(messages=messages, model=model, **params)
+    cache.setex(key, 3600, json.dumps(response.model_dump()))  # TTL 1 час
+    return response</code></pre>
+                    </div>
+                    
+                    <h2>3. Батчинг запросов</h2>
+                    <p>Объединяйте независимые запросы в батчи (если API поддерживает) или обрабатывайте последовательно с shared context.</p>
+                    
+                    <h2>4. Мониторинг и алерты</h2>
+                    <p>Настройте алерты в дашборде или через вебхуки:</p>
+                    <ul>
+                        <li>Ежедневный лимит: $50 → алерт на 80%</li>
+                        <li>Внезапный скачок использования: >300% от среднего</li>
+                        <li>Ошибки 429 (rate limit): немедленно</li>
+                    </ul>
+                    
+                    <h2>5. Оптимизация промптов</h2>
+                    <p>Короткие промпты = меньше токенов на ввод. Используйте few-shot вместо длинных инструкций где возможно.</p>
+                `
+            }
+        };
+        
+        // Initialize guide page
+        document.addEventListener('app:ready', () => {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug') || 'quick-start';
+            const guide = guidesData[slug] || guidesData['quick-start'];
+            
+            // Update page content
+            document.title = `${guide.title} — AI Tokens Platform`;
+            document.getElementById('guide-title').textContent = guide.title;
+            document.getElementById('guide-heading').textContent = guide.title;
+            document.getElementById('guide-category').textContent = guide.category;
+            document.getElementById('guide-date').textContent = new Date(guide.date).toLocaleDateString('ru-RU', {day: 'numeric', month: 'long', year: 'numeric'});
+            document.getElementById('guide-date').dateTime = guide.date;
+            document.getElementById('guide-read-time').textContent = guide.readTime;
+            document.getElementById('guide-author').textContent = guide.author;
+            document.getElementById('guide-avatar').innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>';
+            document.getElementById('guide-cover').style.background = guide.coverGradient;
+            document.getElementById('guide-content').innerHTML = guide.content;
+            
+            // Tags
+            const tagsContainer = document.getElementById('guide-tags');
+            tagsContainer.innerHTML = guide.tags.map(tag => `<a href="/guides.html?tag=${encodeURIComponent(tag)}" class="tag">${tag}</a>`).join('');
+            
+            // Initialize TOC from blog-post.js logic
+            if (window.initTOC) {
+                window.initTOC();
+            }
+            
+            // Load related guides
+            loadRelatedGuides(slug);
+        });
+        
+        function loadRelatedGuides(currentSlug) {
+            const related = Object.entries(guidesData)
+                .filter(([slug]) => slug !== currentSlug)
+                .slice(0, 3)
+                .map(([slug, data]) => `
+                    <li>
+                        <article class="related-post">
+                            <a href="/guide-detail.html?slug=${slug}" class="related-post__link">
+                                <span class="related-post__category">${data.category}</span>
+                                <h4 class="related-post__title">${data.title}</h4>
+                                <time class="related-post__date" datetime="${data.date}">${new Date(data.date).toLocaleDateString('ru-RU', {day: 'numeric', month: 'short'})}</time>
+                            </a>
+                        </article>
+                    </li>
+                `).join('');
+            
+            document.getElementById('related-guides').innerHTML = related;
+        }
+    </script>
+</body>
+</html>

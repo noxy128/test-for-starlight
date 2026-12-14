@@ -1,0 +1,291 @@
+/* Auth Pages Styles */
+
+/* ========================================
+   Auth Page Layout
+   ======================================== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  background-color: var(--color-bg-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-page {
+    background-color: var(--color-neutral-950);
+  }
+}
+
+.auth-page__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-10);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 480px) {
+  .auth-page__card {
+    padding: var(--space-6);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    max-width: 100%;
+    min-height: 100vh;
+  }
+}
+
+.auth-page__header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.auth-page__logo {
+  display: inline-flex;
+  margin-bottom: var(--space-6);
+}
+
+.auth-page__logo-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-bg-brand);
+}
+
+.auth-page__title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.auth-page__subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.auth-page__form {
+  margin-bottom: var(--space-6);
+}
+
+.auth-page__submit {
+  margin-top: var(--space-2);
+}
+
+.auth-page__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.auth-page__divider::before,
+.auth-page__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border-light);
+}
+
+.auth-page__social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.auth-page__footer {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.auth-page__footer a {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ========================================
+   Form Enhancements
+   ======================================== */
+.auth-page__form .form-group {
+  margin-bottom: var(--space-5);
+}
+
+.auth-page__form .form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.auth-page__form .form-input {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+}
+
+.auth-page__form .input-group {
+  display: flex;
+}
+
+.auth-page__form .input-group .form-input {
+  flex: 1;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.auth-page__form .input-group .btn {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border-left: none;
+  padding: var(--space-3) var(--space-4);
+}
+
+.auth-page__form .form-hint {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-fast);
+}
+
+.auth-page__form .form-checkbox {
+  margin-top: var(--space-1);
+}
+
+.auth-page__form .form-checkbox__label {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.auth-page__form .form-checkbox__label a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ========================================
+   Button Loading State
+   ======================================== */
+.btn--loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn--loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Toast Notifications (shared)
+   ======================================== */
+.toast-container {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-tooltip);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 360px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all var(--transition-normal);
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.toast--info .toast__icon { color: var(--color-brand-600); }
+.toast--success .toast__icon { color: var(--color-text-success); }
+.toast--warning .toast__icon { color: var(--color-text-warning); }
+.toast--error .toast__icon { color: var(--color-text-error); }
+
+.toast__content { flex: 1; }
+
+.toast__message {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+}
+
+.toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-tertiary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.toast__close:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Spinner
+   ======================================== */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border-medium);
+  border-right-color: var(--color-brand-600);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 0;
+    align-items: flex-start;
+  }
+  
+  .auth-page__card {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .auth-page__title {
+    font-size: var(--font-size-2xl);
+  }
+}

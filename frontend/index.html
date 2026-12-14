@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Tokens Platform - Подписки на ИИ модели и токены для генерации">
+    <title>AI Tokens Platform — Подписки и токены для ИИ</title>
+    
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/home.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login">Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register">Регистрация</a>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Main content -->
+        <main id="main" role="main">
+            <!-- Hero Section -->
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="container">
+                    <div class="hero__content">
+                        <h1 id="hero-title" class="hero__title">
+                            Доступ к лучшим ИИ моделям<br>
+                            <span class="hero__title-accent">по подписке или токенам</span>
+                        </h1>
+                        <p class="hero__description">
+                            GPT-4o, Claude 3.5, DALL·E 3 и другие модели в одном месте. 
+                            Платите только за то, что используете — подпиской или пакетами токенов.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="/register.html" class="btn btn--primary btn--lg hero__btn-primary">
+                                Начать бесплатно
+                                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                            <a href="/#plans" class="btn btn--outline btn--lg hero__btn-secondary">Посмотреть тарифы</a>
+                        </div>
+                        <p class="hero__trust">Без привязки карты • 1000 токенов в подарок • Отмена в любой момент</p>
+                    </div>
+                    
+                    <div class="hero__visual" aria-hidden="true">
+                        <div class="hero__dashboard-preview">
+                            <div class="hero__dashboard-header">
+                                <div class="hero__dashboard-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <div class="hero__dashboard-content">
+                                <div class="hero__metric">
+                                    <span class="hero__metric-value">2,847</span>
+                                    <span class="hero__metric-label">Токенов на балансе</span>
+                                </div>
+                                <div class="hero__metric">
+                                    <span class="hero__metric-value">GPT-4o</span>
+                                    <span class="hero__metric-label">Активная модель</span>
+                                </div>
+                                <div class="hero__usage-bar">
+                                    <div class="hero__usage-fill" style="width: 68%"></div>
+                                </div>
+                                <div class="hero__models-grid">
+                                    <span class="hero__model-badge">GPT-4o</span>
+                                    <span class="hero__model-badge">Claude 3.5</span>
+                                    <span class="hero__model-badge">DALL·E 3</span>
+                                    <span class="hero__model-badge">+12 других</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Features Section -->
+            <section id="features" class="features" aria-labelledby="features-title">
+                <div class="container">
+                    <header class="section-header">
+                        <h2 id="features-title" class="section-header__title">Почему выбирают нас</h2>
+                        <p class="section-header__description">Всё необходимое для работы с ИИ в одном интерфейсе</p>
+                    </header>
+                    
+                    <div class="features__grid">
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                    <path d="M8 21h8M12 17v4"/>
+                                </svg>
+                            </div>
+                            <h3 class="feature-card__title">50+ моделей</h3>
+                            <p class="feature-card__description">GPT-4o, Claude 3.5, Llama 3, DALL·E 3, Midjourney, Stable Diffusion и многие другие — доступны сразу после регистрации</p>
+                        </article>
+                        
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <h3 class="feature-card__title">Гибкая оплата</h3>
+                            <p class="feature-card__description">Подписка с фиксированным лимитом или токены — выбирайте удобное. Токены не сгорают, переносятся на следующий месяц</p>
+                        </article>
+                        
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <h3 class="feature-card__title">API и SDK</h3>
+                            <p class="feature-card__description">REST API, Python/JS SDK, совместимость с OpenAI API. Интегрируйте за минуты, не переписывая код</p>
+                        </article>
+                        
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <h3 class="feature-card__title">Командный доступ</h3>
+                            <p class="feature-card__description">Приглашайте коллег, делитесь лимитами, контролируйте расходы. Роли: владелец, админ, участник</p>
+                        </article>
+                        
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                            </div>
+                            <h3 class="feature-card__title">Прозрачная аналитика</h3>
+                            <p class="feature-card__description">Детальная статистика по токенам, моделям, времени. Экспорт в CSV, вебхуки для биллинга</p>
+                        </article>
+                        
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                                </svg>
+                            </div>
+                            <h3 class="feature-card__title">Приоритетная поддержка</h3>
+                            <p class="feature-card__description">Ответ за 15 минут на платных тарифах. Персональный менеджер для корпоративных клиентов</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Plans Section -->
+            <section id="plans" class="plans" aria-labelledby="plans-title">
+                <div class="container">
+                    <header class="section-header">
+                        <h2 id="plans-title" class="section-header__title">Простые и честные тарифы</h2>
+                        <p class="section-header__description">Выберите подходящий план — можно сменить в любой момент</p>
+                        <div class="plans__toggle" role="tablist" aria-label="Период оплаты">
+                            <button role="tab" class="plans__toggle-btn plans__toggle-btn--active" aria-selected="true" data-period="monthly">Месячно</button>
+                            <button role="tab" class="plans__toggle-btn" aria-selected="false" data-period="yearly">Годово <span class="plans__toggle-save">−20%</span></button>
+                        </div>
+                    </header>
+                    
+                    <div class="plans__grid" role="list">
+                        <!-- Plan cards will be rendered by JS -->
+                    </div>
+                    
+                    <p class="plans__note">Все цены в рублях. НДС включен. <a href="/terms.html">Условия использования</a> • <a href="/privacy.html">Политика конфиденциальности</a></p>
+                </div>
+            </section>
+            
+            <!-- Blog Preview Section -->
+            <section class="blog-preview" aria-labelledby="blog-preview-title">
+                <div class="container">
+                    <header class="section-header section-header--with-link">
+                        <h2 id="blog-preview-title" class="section-header__title">Последние статьи</h2>
+                        <a href="/blog.html" class="section-header__link">Все статьи <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    </header>
+                    
+                    <div class="blog-preview__grid" role="list">
+                        <!-- Blog posts will be rendered by JS -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CTA Section -->
+            <section class="cta" aria-labelledby="cta-title">
+                <div class="container">
+                    <div class="cta__content">
+                        <h2 id="cta-title" class="cta__title">Готовы начать?</h2>
+                        <p class="cta__description">Зарегистрируйтесь сейчас и получите 1000 токенов в подарок для тестирования любых моделей</p>
+                        <a href="/register.html" class="btn btn--primary btn--lg cta__btn">Создать аккаунт бесплатно</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам. Просто, прозрачно, без скрытых платежей.</p>
+                        <div class="footer__social">
+                            <a href="https://github.com" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                            <a href="https://twitter.com" class="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.69L1.244 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                            <a href="https://t.me" class="footer__social-link" aria-label="Telegram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 20.877c-.79.39-1.598.558-2.326.493-.668-.058-1.235-.333-1.544-.788l-.87-1.275-2.528-4.12c-.229-.38-.2-.915.117-1.212.34-.31.853-.51 1.34-.562.273-.028.618-.032.956.055 1.034.272 2.225.56 3.057.381.617-.13 1.19-.382 1.763-.623.909-.38 1.784-.97 2.537-1.425.796-.48 1.668-.956 2.438-1.21.809-.268 1.525-.426 2.207-.488.677-.06 1.306-.018 1.852.131.64.17 1.28.396 1.77.666.56.31 1.085.72 1.485 1.176.4.454.64 1.042.764 1.607.136.617.107 1.19-.108 1.733-.21.52-.536.98-.986 1.32-.395.302-.81.58-1.246.797-.435.215-.87.394-1.305.51-.472.117-.96.167-1.432.152-.508-.017-.997-.103-1.482-.265-.425-.137-.863-.312-1.272-.493-.42-.187-.84-.356-1.288-.506-.456-.152-.918-.29-1.37-.41-.49-.128-.974-.22-1.45-.278zM9.776 8.29c-.847-.125-1.56-.36-2.167-.682-.627-.33-1.17-.71-1.617-1.152-.567-.565-.85-1.176-.85-1.842 0-.667.283-1.278.85-1.844.447-.442 1.04-.822 1.667-1.152.607-.322 1.32-.558 2.167-.682.868-.127 1.678-.16 2.57-.12.89.04 1.755.18 2.502.507.747.327 1.35.786 1.815 1.293.465.507.697 1.062.697 1.68 0 .618-.232 1.173-.697 1.68-.465.507-1.068.966-1.815 1.293-.747.327-1.612.467-2.502.507-.892.04-1.702.007-2.57-.12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                                <li><a href="/status.html" class="footer__nav-link">Статус сервиса</a></li>
+                                <li><a href="/changelog.html" class="footer__nav-link">Обновления</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/careers.html" class="footer__nav-link">Карьера</a></li>
+                                <li><a href="/press.html" class="footer__nav-link">Пресс-кит</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/affiliate.html" class="footer__nav-link">Партнерская программа</a></li>
+                                <li><a href="/comparison.html" class="footer__nav-link">Сравнение моделей</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                                <li><a href="/cookies.html" class="footer__nav-link">Cookie政策</a></li>
+                                <li><a href="/dpa.html" class="footer__nav-link">DPA</a></li>
+                                <li><a href="/security.html" class="footer__nav-link">Безопасность</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                    <div class="footer__badges">
+                        <span class="footer__badge">GDPR Ready</span>
+                        <span class="footer__badge">SOC 2</span>
+                        <span class="footer__badge">PCI DSS</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script type="module" src="/static/js/app.js"></script>
+    <script type="module" src="/static/js/pages/home.js"></script>
+</body>
+</html>

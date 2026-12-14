@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Как писать промпты для GPT-4o: полное руководство. Структура идеального промпта, техники few-shot, chain-of-thought, role prompting, структурированный вывод. Примеры для кода, текстов, анализа данных.">
+  <title>Как писать промпты для GPT-4o: полное руководство — AI Tokens</title>
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages/blog.css">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="AI Tokens — главная">
+        <svg class="header-logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>AI Tokens</span>
+      </a>
+      
+      <nav class="header-nav" role="navigation" aria-label="Основная навигация">
+        <a href="/" class="header-nav-link">Главная</a>
+        <a href="/blog.html" class="header-nav-link active" aria-current="page">Блог</a>
+        <a href="/pricing.html" class="header-nav-link">Тарифы</a>
+        <a href="/docs.html" class="header-nav-link">Документация</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" type="button">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        
+        <a href="/login.html" class="btn btn-ghost">Войти</a>
+        <a href="/register.html" class="btn btn-accent">Начать бесплатно</a>
+      </div>
+    </div>
+  </header>
+  
+  <main class="page" role="main">
+    <article class="blog-post">
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-10">10 декабря 2026</time>
+          <span class="blog-post-tag">Промптинг</span>
+          <span class="blog-post-tag">GPT-4o</span>
+          <span class="blog-post-tag">Руководство</span>
+        </div>
+        <h1 class="blog-post-title">Как писать промпты для GPT-4o: полное руководство от новичков до профи</h1>
+        <p class="blog-post-excerpt">Разбираем структуру идеального промпта, техники few-shot и chain-of-thought, role prompting, структурированный вывод. Реальные примеры для кода, текстов, анализа данных и творческих задач.</p>
+        
+        <figure class="blog-post-cover">
+          <svg viewBox="0 0 1200 675" fill="none" aria-label="Иллюстрация: структура промпта для GPT-4o" style="width: 100%; height: 100%;">
+            <rect width="1200" height="675" fill="var(--color-raised)"/>
+            <rect x="100" y="150" width="1000" height="375" rx="12" fill="var(--color-accent)" opacity="0.08"/>
+            <text x="600" y="300" text-anchor="middle" dominant-baseline="middle" font-family="system-ui" font-size="32" fill="var(--color-accent)">📝 Структура идеального промпта</text>
+            <text x="600" y="350" text-anchor="middle" dominant-baseline="middle" font-family="system-ui" font-size="18" fill="var(--color-text-muted)">Role + Context + Task + Format + Constraints + Examples</text>
+          </svg>
+        </figure>
+      </header>
+      
+      <div class="blog-post-content">
+        <article class="prose">
+          <p class="lead" style="font-size: var(--text-xl); font-weight: var(--weight-normal); color: var(--color-text-secondary); margin-bottom: var(--space-8);">
+            GPT-4o — самая мощная модель OpenAI на данный момент. Она понимает контекст лучше, быстрее работает и даёт более точные ответы. Но даже лучшая модель не прочитает мысли — качество ответа напрямую зависит от качества промпта. В этом руководстве разберём всё: от базовой структуры до продвинутых техник, которые используют инженеры промптов в продакшене.
+          </p>
+          
+          <h2>Почему структура промпта важнее, чем вы думаете</h2>
+          <p>Большинство пользователей пишут промпты хаотично: «напиши код», «сделай красиво», «исправь баг». Модель угадывает намерения, и в 70% случаев результат требует доработки. Структурированный промпт снижает итерации в 3-5 раз.</p>
+          
+          <h3>Формула идеального промпта (RCTFC)</h3>
+          <p>Каждый качественный промпт состоит из 6 блоков. Не все нужны всегда — но чем сложнее задача, тем больше блоков включайте:</p>
+          
+          <ol>
+            <li><strong>Role (Роль)</strong> — кто вы и кто модель. «Ты — senior TypeScript разработчик с 10 лет опыта».</li>
+            <li><strong>Context (Контекст)</strong> — что известно на входе. Данные, ограничения, предыстория.</li>
+            <li><strong>Task (Задача)</strong> — чёткое описание того, что нужно сделать.</li>
+            <li><strong>Format (Формат)</strong> — в каком виде нужен ответ. JSON, Markdown, таблица, только код.</li>
+            <li><strong>Constraints (Ограничения)</strong> — что делать НЕЛЬЗЯ. «Не используй any», «не более 100 строк».</li>
+            <li><strong>Examples (Примеры)</strong> — few-shot примеры входа/выхода. Самый мощный блок.</li>
+          </ol>
+          
+          <blockquote>
+            <p><strong>Правило:</strong> Начинайте с минимального набора (Role + Task). Добавляйте блоки, когда результат не устраивает. Не перегружайте простые задачи.</p>
+          </blockquote>
+          
+          <h2>Базовый уровень: Role + Task + Format</h2>
+          <p>Для 80% бытовых задач достаточно трёх блоков. Пример — генерация TypeScript интерфейсов из JSON:</p>
+          
+          <pre><code>Ты — эксперт по TypeScript. Твоя задача: сгенерировать строго типизированные интерфейсы из JSON.
+
+Входные данные:
+{
+  "user": {
+    "id": "usr_abc123",
+    "profile": {
+      "name": "Иван",
+      "email": "ivan@example.com",
+      "avatar_url": "https://cdn.example.com/avatars/abc123.jpg"
+    },
+    "subscription": {
+      "plan": "pro",
+      "tokens_remaining": 24580,
+      "renewal_date": "2026-12-25"
+    }
+  }
+}
+
+Требования:
+- Используй interface, не type
+- Строгая типизация: нет any, unknown только где действительно нужно
+- Даты — string в ISO 8601
+- Опциональные поля помечай ?
+- Имена интерфейсов в PascalCase, начинаются с сущности (User, UserProfile, UserSubscription)
+- Выдай ТОЛЬКО код интерфейсов, без пояснений</code></pre>
+          
+          <p>Результат будет чистым, готовым к вставке в проект. Сравните с результатом промпта «сделай типы из этого JSON» — разница колоссальна.</p>
+          
+          <h2>Продвинутый уровень: Few-shot prompting</h2>
+          <p>Few-shot — это подача примеров «вход → выход» перед основной задачей. Модель учится на паттерне и повторяет его. Это <strong>самый эффективный</strong> способ добиться стабильного формата.</p>
+          
+          <h3>Пример: классификация намерений пользователя</h3>
+          <pre><code>Ты — классификатор намерений для чат-бота поддержки. Определи категорию и извлеки сущности.
+
+Категории: billing, technical, account, general
+
+Примеры:
+
+Вход: "Почему меня списали 990 рублей дважды за прошлый месяц?"
+Выход: {"category": "billing", "entities": {"amount": 990, "period": "last_month", "issue": "double_charge"}}
+
+Вход: "Не работает генерация видео в Kling, выдаёт ошибку 500"
+Выход: {"category": "technical", "entities": {"model": "kling", "error": "500", "feature": "video_generation"}}
+
+Вход: "Хочу сменить email на новый, как это сделать?"
+Выход: {"category": "account", "entities": {"action": "change_email"}}
+
+Вход: "Какие модели у вас есть для генерации музыки?"
+Выход: {"category": "general", "entities": {"topic": "audio_models"}}
+
+---
+Теперь классифицируй:
+"Мой API ключ возвращает 401, хотя я его только что обновил"</code></pre>
+          
+          <p>Модель выдаст точный JSON с категорией <code>technical</code> и сущностями <code>{"model": "api", "error": "401", "issue": "auth"}</code>. Без примеров она часто добавляет лишний текст или меняет структуру.</p>
+          
+          <h2>Экспертный уровень: Chain-of-Thought (CoT)</h2>
+          <p>Chain-of-Thought заставляет модель «думать вслух» — рассуждать шаг за шагом перед ответом. Критично для сложных задач: отладка, рефакторинг, анализ, планирование.</p>
+          
+          <h3>Базовый CoT промпт</h3>
+          <pre><code>Ты — senior разработчик. Проанализируй код и найди потенциальные баги.
+
+Подумай пошагово:
+1. Прочитай код внимательно
+2. Определи назначение каждой функции
+3. Проверь граничные случаи (null, пустые массивы, большие числа)
+4. Проверь race conditions и асинхронность
+5. Проверь утечки памяти и производительность
+6. Сформулируй найденные проблемы с приоритетом
+
+Выдай результат в формате:
+## Найденные проблемы
+### 🔴 Critical: [описание]
+### 🟡 Warning: [описание]
+### 🟢 Suggestion: [описание]
+
+Код для анализа:
+[ваш код]</code></pre>
+          
+          <h3>Self-Consistency (для критических задач)</h3>
+          <p>Запустите один CoT промпт 3-5 раз с <code>temperature: 0.3</code> и возьмите majoritaire ответ. drastически снижает галлюцинации в сложном рассуждении.</p>
+          
+          <h2>Role Prompting: персонификация экспертов</h2>
+          <p>GPT-4o отлично играет роли. Используйте это для специализированных задач:</p>
+          
+          <table>
+            <thead>
+              <tr><th>Роль</th><th>Промпт</th><th>Когда использовать</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Code Reviewer</td><td>«Ты — строгий код-ревьюер. Находи баги, код-смеллы, нарушения best practices. Будь педантичным.»</td><td>Перед коммитом, PR</td></tr>
+              <tr><td>Architect</td><td>«Ты — системный архитектор. Думай масштабируемость, отказоустойчивость, стоимость. Задавай уточняющие вопросы.»</td><td>Новые проекты, миграции</td></tr>
+              <tr><td>Security Auditor</td><td>«Ты — эксперт по AppSec. Ищи XSS, SQLi, IDOR, утечки секретов, слабую криптографию.»</td><td>Аудит кода, инфраструктуры</td></tr>
+              <tr><td>Technical Writer</td><td>«Ты — технический писатель. Пиши чётко, структурировано, для разработчиков. Примеры кода обязательны.»</td><td>Документация, README, changelog</td></tr>
+              <tr><td>DevOps Engineer</td><td>«Ты — DevOps. Думай CI/CD, контейнеры, мониторинг, инфраструктура как код, cost optimization.»</td><td>Деплой, пайплайны, инфра</td></tr>
+            </tbody>
+          </table>
+          
+          <h2>Структурированный вывод: JSON Schema и function calling</h2>
+          <p>GPT-4o поддерживает <code>response_format: { type: "json_object" }</code> и строгую валидацию по JSON Schema. Это убирает необходимость парсить текст и надеяться на формат.</p>
+          
+          <h3>Пример с JSON Schema</h3>
+          <pre><code>{
+  "type": "object",
+  "properties": {
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" },
+        "risk_level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "affected_components": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["summary", "risk_level", "affected_components"]
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "priority": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "effort": { "type": "string", "enum": ["low", "medium", "high"] }
+        },
+        "required": ["priority", "title", "description", "effort"]
+      }
+    }
+  },
+  "required": ["analysis", "recommendations"],
+  "additionalProperties": false
+}</code></pre>
+          
+          <p>Передайте эту схему в <code>response_format: { type: "json_schema", json_schema: {...} }</code> — модель <strong>гарантированно</strong> вернёт валидный JSON по схеме. Никаких парсеров, регулярок и молитв.</p>
+          
+          <h2>Практические паттерны для типовых задач</h2>
+          
+          <h3>1. Генерация тестов (unit + integration)</h3>
+          <pre><code>Ты — QA инженер, пишущий тесты на Vitest + Testing Library.
+
+Контекст: React компонент UserAvatar с пропсами:
+interface UserAvatarProps {
+  user: { name: string; email: string; avatar_url?: string; role: 'admin' | 'user' | 'guest' };
+  size?: 'sm' | 'md' | 'lg';
+  onClick?: () => void;
+}
+
+Задача: напиши полный набор тестов.
+Требования:
+- Хэппи-пейс: рендер с аватаром, без аватара (инициалы), все размеры
+- Edge cases: длинные имена, спецсимволы в email, отсутствующие пропсы
+- Interaction: клик вызывает onClick
+- Accessibility: alt текст, role, aria-label
+- Снапшот тест
+- Только код, без пояснений</code></pre>
+          
+          <h3>2. Рефакторинг legacy кода</h3>
+          <pre><code>Ты — эксперт по рефакторингу. Твоя задача: переписать код на современный, чистый, типизированный.
+
+Принципы:
+- Убери вложенность (early returns, guard clauses)
+- Вынеси побочные эффекты
+- Замени callback hell на async/await
+- Добавь строгую типизацию
+- Сохрани поведение 1-в-1
+- Покрой критичные части комментариями "почему так"
+
+Выдай: рефакторенный код + список изменений (что и зачем меняли).
+
+Код:
+[legacy код]</code></pre>
+          
+          <h3>3. Генерация SQL / Prisma / Drizzle схем</h3>
+          <pre><code>Ты — Database Architect. Сгенерируй Prisma схему для системы подписок на ИИ токены.
+
+Сущности:
+- User: id, email, name, avatar, created_at, updated_at
+- Subscription: id, user_id, plan_id, status, current_period_start, current_period_end, tokens_included, tokens_used, cancel_at_period_end
+- Plan: id, name, price_monthly, price_yearly, tokens_per_month, features (json), limits (json), is_active
+- UsageLog: id, user_id, model, action, tokens_consumed, metadata (json), created_at
+- ApiKey: id, user_id, name, key_hash, permissions (json), last_used_at, expires_at, revoked_at
+- Invoice: id, user_id, subscription_id, amount, currency, status, provider, provider_invoice_id, created_at
+
+Требования:
+- Правильные отношения (@relation, @unique, @@index)
+- Enum для status, plan names
+- JSON поля для гибких features/limits
+- Индексы по часто запрашиваемым полям
+- created_at / updated_at с @default(now()) и @updatedAt
+- Только schema.prisma, без пояснений</code></pre>
+          
+          <h2>Чек-лист: хороший промпт vs плохой</h2>
+          
+          <table>
+            <thead>
+              <tr><th>❌ Плохой</th><th>✅ Хороший</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>«Напиши функцию для сортировки»</td><td>«Напиши TypeScript функцию quicksort для массива объектов по полю date (ISO string), descending. O(n log n), immutable, строгая типизация, JSDoc.»</td></tr>
+              <tr><td>«Исправь баг»</td><td>«В функции calculateTokens (строка 45) при negative balance возвращается NaN. Ожидается 0. Исправь с guard clause. Добавь тест.»</td></tr>
+              <tr><td>«Сделай красиво»</td><td>«Перепиши компонент Card с Tailwind: rounded-xl, shadow-sm, hover:shadow-md transition-shadow, dark mode support. Props: children, className, variant (default/outlined/elevated).»</td></tr>
+              <tr><td>«Что думаешь про этот код?»</td><td>«Сделай code review: найди баги, code smells, проблемы производительности, безопасности. Выдай в формате: 🔴 Critical / 🟡 Warning / 🟢 Suggestion с номерами строк.»</td></tr>
+            </tbody>
+          </table>
+          
+          <h2>Распространённые ошибки и как их избежать</h2>
+          
+          <ol>
+            <li><strong>Слишком много контекста.</strong> Модель теряет фокус. Дайте только релевантное — файлы, ошибки, требования. Используйте RAG / контекстные окна разумно.</li>
+            <li><strong>Противоречивые инструкции.</strong> «Будь кратким» и «опиши подробно» в одном промпте. Разделяйте: один промпт — одна задача.</li>
+            <li><strong>Игнорирование few-shot.</strong> Для любой задачи с фиксированным форматом вывода добавьте 2-3 примера. Это экономит часы итераций.</li>
+            <li><strong>Temperature = 0 для креативных задач.</strong> Код/анализ — 0.0-0.3. Творчество/брейншторм — 0.7-1.0. Не ставьте 0 везде.</li>
+            <li><strong>Неиспользование system prompt.</strong> Выносите роль, общие правила, формат вывода в system prompt. User prompt — только переменные данные.</li>
+          </ol>
+          
+          <h2>Продвинутые трюки для продакшена</h2>
+          
+          <h3>Prompt Caching (для повторяющихся задач)</h3>
+          <p>Если системный промпт + few-shot примеры одинаковые — OpenAI кэширует их (с 1024 токенов префикса). Экономит до 90% стоимости и latency. Структурируйте промпты так: статический префикс → динамические данные.</p>
+          
+          <h3>Structured Outputs + Function Calling</h3>
+          <p>Для агентов и автоматизаций: определяйте функции с JSON Schema. Модель вызывается детерминированно, вы получаете типизированные объекты. Никакого парсинга текста.</p>
+          
+          <h3>Multi-turn Refinement</h3>
+          <p>Не пытайтесь решить сложную задачу за один запрос. Разбейте: план → код → тесты → рефакторинг → документация. Каждый шаг — отдельный запрос с контекстом предыдущего.</p>
+          
+          <h2>Шаблоны для копирования</h2>
+          
+          <details>
+            <summary><strong>🔧 Шаблон: Code Generation (развернуть)</strong></summary>
+            <pre><code>Ты — [РОЛЬ: senior TypeScript dev / React architect / etc].
+
+Контекст: [КРАТКО: что строишь, стек, существующие паттерны в проекте]
+
+Задача: [ЧЁТКО: что именно нужно создать]
+
+Требования:
+- [Технические требования: типы, паттерны, библиотеки]
+- [Архитектурные: SOLID, DRY, разделение ответственности]
+- [Стиль: форматирование, именование, комментарии]
+- [Тесты: какие нужны, покрытие]
+
+Ограничения:
+- [Что НЕ делать: any, мутации, конкретные антипаттерны]
+- [Лимиты: строк, файлов, зависимостей]
+
+Формат вывода:
+- Только код файлов, каждый в блоке ```typescript
+- Имена файлов в комментарии первой строки
+- Без пояснений, если не просил
+
+[Опционально: 2-3 few-shot примера похожих задач]</code></pre>
+          </details>
+          
+          <details>
+            <summary><strong>🐛 Шаблон: Debugging / Code Review (развернуть)</strong></summary>
+            <pre><code>Ты — [РОЛЬ: senior dev / security auditor / performance expert].
+
+Контекст: [Ошибка, лог, поведение, ссылка на файл/PR]
+
+Код для анализа:
+[Код или ссылка]
+
+Методология (CoT):
+1. [Шаг 1: понимание намерения кода]
+2. [Шаг 2: поиск конкретных паттернов багов]
+3. [Шаг 3: проверка edge cases]
+4. [Шаг 4: приоритизация найденного]
+
+Формат отчёта:
+## 🔴 Critical (блокируют релиз / уязвимости)
+- [Описание + строка + как воспроизвести + фикс]
+
+## 🟡 Warning (техдолг / потенциальные баги)
+- [Описание + строка + рекомендация]
+
+## 🟢 Suggestions (улучшения / best practices)
+- [Описание + строка + почему лучше]
+
+## ✅ Что хорошо
+- [Хвалящие моменты для баланса]</code></pre>
+          </details>
+          
+          <details>
+            <summary><strong>📊 Шаблон: Data Analysis / SQL (развернуть)</strong></summary>
+            <pre><code>Ты — Data Analyst / SQL Expert.
+
+Контекст: [Схема БД (DDL) или описание таблиц + связи]
+Вопрос: [Бизнес-вопрос: "Топ-10 пользователей по токенам за ноябрь с разбивкой по моделям"]
+
+Требования:
+- Один запкт (CTE позволены), читаемый, с комментариями
+- Обработай null, дубликаты, таймзоны
+- Индексы-подсказки в комментариях
+- Оценка сложности: O(?)
+
+Формат:
+```sql
+-- Название запроса
+WITH ... SELECT ...
+```
+
+Дополнительно: предложи 2-3 смежных вопроса для дашборда.</code></pre>
+          </details>
+          
+          <h2>Заключение</h2>
+          <p>Промпт-инжиниринг — не магия, а инженерная дисциплина. Начните с формулы <strong>RCTFC</strong>, добавляйте <strong>few-shot</strong> для стабильного формата, <strong>CoT</strong> для сложного рассуждения, <strong>role prompting</strong> для экспертизы, и <strong>JSON Schema</strong> для машинного потребления. Итерируйте, версионируйте промпты в гите, тестируйте на реальных данных.</p>
+          
+          <p>Хотите попробовать эти техники прямо сейчас? <a href="/playground.html">Откройте плейграунд AI Tokens</a> — там уже настроены системные промпты для кода, анализа, творчества и чата. 1000 токенов в подарок при регистрации.</p>
+          
+          <hr style="margin: var(--space-12) 0; border-color: var(--color-hairline);">
+          
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
+            <strong>Автор:</strong> Алексей Петров — Lead AI Engineer в AI Tokens. Пишет про промпт-инжиниринг, LLM в продакшене, архитектуру ИИ-систем. <a href="/author/alexey-petrov.html" class="auth-footer-link">Другие статьи автора</a>.
+          </p>
+        </article>
+      </div>
+      
+      <footer class="blog-post-footer">
+        <div class="blog-post-author">
+          <div class="blog-post-author-avatar" style="background: var(--color-accent-light); color: var(--color-accent);">АП</div>
+          <div class="blog-post-author-info">
+            <div class="blog-post-author-name">Алексей Петров</div>
+            <div class="blog-post-author-bio">Lead AI Engineer. 8 лет в ML//backend. Строит AI Tokens. Любит TypeScript, Rust и хорошие промпты.</div>
+          </div>
+        </div>
+        
+        <div class="blog-post-share">
+          <span class="blog-post-share-label">Поделиться:</span>
+          <div class="blog-post-share-buttons">
+            <button class="blog-share-btn" data-platform="telegram" aria-label="Поделиться в Telegram">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 12 2 9 9 0 0 1 21 12.79z"/><path d="M19 5l-7 7-7-7"/></svg>
+            </button>
+            <button class="blog-share-btn" data-platform="twitter" aria-label="Поделиться в Twitter">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24H16.92l-7.227-8.26 8.502-9.24H18.244z"/></svg>
+            </button>
+            <button class="blog-share-btn" data-platform="linkedin" aria-label="Поделиться в LinkedIn">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </button>
+            <button class="blog-share-btn" data-platform="copy" aria-label="Скопировать ссылку">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </article>
+    
+    <!-- Related Posts -->
+    <section style="margin-top: var(--space-16); padding-top: var(--space-12); border-top: 1px solid var(--color-hairline);" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle" style="font-size: var(--text-2xl); font-weight: var(--weight-semibold); margin-bottom: var(--space-6);">Читать также</h2>
+      
+      <div class="blog-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <article class="blog-card">
+          <div class="blog-card-image">
+            <svg viewBox="0 0 400 225" fill="none" aria-hidden="true" style="width: 100%; height: 100%;">
+              <rect width="400" height="225" fill="var(--color-raised)"/>
+              <text x="200" y="112" text-anchor="middle" dominant-baseline="middle" font-family="system-ui" font-size="14" fill="var(--color-text-muted)">Midjourney vs DALL·E vs FLUX</text>
+            </svg>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <time datetime="2026-12-05">5 декабря 2026</time>
+              <span class="blog-card-tag">Сравнение</span>
+            </div>
+            <h3 class="blog-card-title">Midjourney v6 vs DALL·E 3 vs FLUX.1: что выбрать в 2026</h3>
+            <p class="blog-card-excerpt">Детальное сравнение качества, скорости, стоимости и возможностей трёх лидеров генерации изображений на реальных примерах.</p>
+            <a href="/blog/post-image-comparison.html" class="blog-card-link">Читать <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+        
+        <article class="blog-card">
+          <div class="blog-card-image">
+            <svg viewBox="0 0 400 225" fill="none" aria-hidden="true" style="width: 100%; height: 100%;">
+              <rect width="400" height="225" fill="var(--color-raised)"/>
+              <text x="200" y="112" text-anchor="middle" dominant-baseline="middle" font-family="system-ui" font-size="14" fill="var(--color-text-muted)">Kling Video Generation</text>
+            </svg>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <time datetime="2026-11-28">28 ноября 2026</time>
+              <span class="blog-card-tag">Видео</span>
+            </div>
+            <h3 class="blog-card-title">Генерация видео Kling 1.6: промпты, настройки, лайфхаки</h3>
+            <p class="blog-card-excerpt">Как получить максимальное качество от Kling: режимы Motion Control, расширение кадров, работа с первым и последним кадром.</p>
+            <a href="/blog/post-kling-video.html" class="blog-card-link">Читать <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+        
+        <article class="blog-card">
+          <div class="blog-card-image">
+            <svg viewBox="0 0 400 225" fill="none" aria-hidden="true" style="width: 100%; height: 100%;">
+              <rect width="400" height="225" fill="var(--color-raised)"/>
+              <text x="200" y="112" text-anchor="middle" dominant-baseline="middle" font-family="system-ui" font-size="14" fill="var(--color-text-muted)">Suno Music Generation</text>
+            </svg>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <time datetime="2026-11-20">20 ноября 2026</time>
+              <span class="blog-card-tag">Аудио</span>
+            </div>
+            <h3 class="blog-card-title">Suno v3.5 vs Udio: генерация музыки для коммерческих проектов</h3>
+            <p class="blog-card-excerpt">Сравнение качества, лицензирования, контроля над жанром и структурой. Кейсы использования в маркетинге и контенте.</p>
+            <a href="/blog/post-suno-udio.html" class="blog-card-link">Читать <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="AI Tokens — главная">
+          <svg class="header-logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span>AI Tokens</span>
+        </a>
+        <p class="footer-description">Единая подписка на 100+ нейросетей. Доступно из России без VPN.</p>
+      </div>
+      <nav class="footer-column" aria-label="Продукт"><h4 class="footer-column-title">Продукт</h4><ul class="footer-links"><li><a href="/pricing.html" class="footer-link">Тарифы</a></li><li><a href="/models.html" class="footer-link">Все модели</a></li><li><a href="/api.html" class="footer-link">API</a></li><li><a href="/docs.html" class="footer-link">Документация</a></li></ul></nav>
+      <nav class="footer-column" aria-label="Компания"><h4 class="footer-column-title">Компания</h4><ul class="footer-links"><li><a href="/about.html" class="footer-link">О нас</a></li><li><a href="/blog.html" class="footer-link">Блог</a></li><li><a href="/careers.html" class="footer-link">Карьера</a></li><li><a href="/contact.html" class="footer-link">Контакты</a></li></ul></nav>
+      <nav class="footer-column" aria-label="Правовая информация"><h4 class="footer-column-title">Правовое</h4><ul class="footer-links"><li><a href="/privacy.html" class="footer-link">Конфиденциальность</a></li><li><a href="/terms.html" class="footer-link">Условия</a></li><li><a href="/security.html" class="footer-link">Безопасность</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p class="footer-copyright">© 2026 AI Tokens. Все права защищены.</p></div>
+  </footer>
+  
+  <script type="module" src="/js/pages/blog-post.js"></script>
+</body>
+</html>

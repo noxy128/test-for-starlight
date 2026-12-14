@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Часто задаваемые вопросы о AI Tokens Platform">
+    <title>FAQ — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/template.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <!-- Page Hero -->
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Хлебные крошки">
+                        <ol class="breadcrumb__list">
+                            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">FAQ</span></li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-hero__title">Часто задаваемые вопросы</h1>
+                    <p class="page-hero__description">Ответы на популярные вопросы о тарифах, API, биллинге и интеграции.</p>
+                </div>
+            </section>
+            
+            <!-- FAQ Sections -->
+            <section class="section">
+                <div class="container container--narrow">
+                    <!-- Getting Started -->
+                    <section>
+                        <h2>Начало работы</h2>
+                        <div class="faq-list">
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Как начать пользоваться платформой?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>1. Зарегистрируйтесь на <a href="/register.html">странице регистрации</a> по email или через OAuth.</p>
+                                    <p>2. Подтвердите email по ссылке из письма.</p>
+                                    <p>3. Войдите в дашборд и создайте API ключ во вкладке <strong>API Keys</strong>.</p>
+                                    <p>4. Используйте ключ в заголовке <code>Authorization: Bearer YOUR_KEY</code> для запросов к API.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Какие модели доступны?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Мы предоставляем доступ к моделям от ведущих провайдеров:</p>
+                                    <ul>
+                                        <li><strong>OpenAI:</strong> GPT-4o, GPT-4o-mini, GPT-4-turbo, GPT-3.5-turbo</li>
+                                        <li><strong>Anthropic:</strong> Claude 3.5 Sonnet, Claude 3.5 Haiku, Claude 3 Opus</li>
+                                        <li><strong>Meta:</strong> Llama 3.1 8B, 70B, 405B</li>
+                                        <li><strong>Mistral:</strong> Mistral Large, Mistral Nemo, Codestral</li>
+                                        <li><strong>Google:</strong> Gemini 1.5 Pro, Gemini 1.5 Flash</li>
+                                    </ul>
+                                    <p>Полный актуальный список см. в <a href="/docs.html#models">документации</a>.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Есть ли бесплатный пробный период?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Да! При регистрации вы получаете <strong>100 000 токенов</strong> бесплатно для тестирования любых моделей. Никаких карт не требуется. После исчерпания лимита можно перейти на платный тариф или покупать токены поштучно.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                    
+                    <!-- Billing -->
+                    <section>
+                        <h2>Биллинг и тарифы</h2>
+                        <div class="faq-list">
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Как работает оплата по токенам?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Вы платите только за использованные токены (входные + выходные). Цена зависит от модели:</p>
+                                    <ul>
+                                        <li>GPT-4o-mini: $0.15 / 1M входных, $0.60 / 1M выходных</li>
+                                        <li>GPT-4o: $5.00 / 1M входных, $15.00 / 1M выходных</li>
+                                        <li>Claude 3.5 Sonnet: $3.00 / 1M входных, $15.00 / 1M выходных</li>
+                                    </ul>
+                                    <p>Баланс списывается в реальном времени. Можно пополнить баланс заранее или привязать карту для автопополнения.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    В чем разница между подпиской и pay-as-you-go?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p><strong>Подписка (Starter/Pro/Enterprise):</strong> фиксированная месячная плата, включает пакет токенов. Выгодно при стабильном использовании — цена за токен ниже.</p>
+                                    <p><strong>Pay-as-you-go:</strong> пополняете баланс и платите за фактические токены. Идеально для нерегулярного использования или тестирования.</p>
+                                    <p>Можно комбинировать: подписка как база + pay-as-you-go за пределами лимита.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Как отменить подписку?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>В дашборе перейдите во вкладку <strong>Billing → Подписка</strong> и нажмите <strong>Отменить</strong>. Подписка останется активной до конца оплаченного периода, автопродление отключится. Возврат за неиспользованные дни не производится, но токены из подписки можно потратить до конца периода.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Какие способы оплаты доступны?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Мы принимаем:</p>
+                                    <ul>
+                                        <li>Банковские карты (Visa, MasterCard, МИР) через Stripe / ЮKassa</li>
+                                        <li>СБП (для РФ)</li>
+                                        <li>Криптовалюта (USDT, USDC, BTC, ETH) — для юридических лиц</li>
+                                        <li>Банковский перевод (B2B, от $100)</li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                    
+                    <!-- Technical -->
+                    <section>
+                        <h2>Технические вопросы</h2>
+                        <div class="faq-list">
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Каковы лимиты запросов (rate limits)?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Лимиты зависят от тарифа:</p>
+                                    <ul>
+                                        <li><strong>Free:</strong> 20 req/min, 1000 req/day</li>
+                                        <li><strong>Starter:</strong> 60 req/min, 50 000 req/day</li>
+                                        <li><strong>Pro:</strong> 300 req/min, 500 000 req/day</li>
+                                        <li><strong>Enterprise:</strong> индивидуальные лимиты</li>
+                                    </ul>
+                                    <p>При превышении возвращается HTTP 429 с заголовком <code>Retry-After</code>. Рекомендуем реализовать экспоненциальный бэкофф.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Поддерживается ли стриминг (Server-Sent Events)?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Да, все модели чата поддерживают стриминг. Добавьте <code>"stream": true</code> в запрос. Ответ будет приходить чанками в формате SSE. См. <a href="/guide-detail.html?slug=streaming-responses">гайд по стримингу</a>.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Есть ли SDK для других языков?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Официально поддерживаем:</p>
+                                    <ul>
+                                        <li><strong>Python:</strong> <code>pip install ai-tokens-sdk</code></li>
+                                        <li><strong>TypeScript/JavaScript:</strong> <code>npm install @ai-tokens/sdk</code></li>
+                                        <li><strong>Go:</strong> <code>go get github.com/ai-tokens/go-sdk</code></li>
+                                    </ul>
+                                    <p>Для остальных языков используйте REST API напрямую — оно простое и документированное.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Как работает фоллбек между моделями?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>При создании API ключа можно настроить <strong>fallback chain</strong> — список моделей в порядке приоритета. Если основная модель недоступна (ошибка 5xx, таймаут, rate limit), запрос автоматически перенаправляется на следующую в цепочке. Это обеспечивает 99.9% uptime даже при проблемах у провайдеров.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                    
+                    <!-- Security & Privacy -->
+                    <section>
+                        <h2>Безопасность и приватность</h2>
+                        <div class="faq-list">
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Используете ли вы наши данные для обучения моделей?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p><strong>Нет.</strong> Мы не обучаем и не дообучаем модели на данных пользователей. Ваши промпты и ответы не используются для улучшения моделей. Данные хранятся только для биллинга и отладки (до 30 дней), после чего анонимизируются. Подробнее в <a href="/privacy.html">политике конфиденциальности</a>.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Как защитить API ключ?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Рекомендации:</p>
+                                    <ul>
+                                        <li>Никогда не коммитьте ключи в git — используйте переменные окружения</li>
+                                        <li>Создавайте отдельные ключи для dev/staging/prod</li>
+                                        <li>Ограничивайте ключи по IP и/или доменам (в настройках ключа)</li>
+                                        <li>Устанавливайте лимит расходов на ключ</li>
+                                        <li>Ротируйте ключи каждые 90 дней</li>
+                                        <li>Мониторьте использование в дашборе</li>
+                                    </ul>
+                                    <p>Подробнее в <a href="/guide-detail.html?slug=security-best-practices">гайде по безопасности</a>.</p>
+                                </div>
+                            </details>
+                            
+                            <details class="faq-item">
+                                <summary class="faq-question">
+                                    Соответствуете ли вы GDPR / 152-ФЗ?
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </summary>
+                                <div class="faq-answer">
+                                    <p>Да. Мы:</p>
+                                    <ul>
+                                        <li>Храним данные пользователей из РФ на серверах в РФ (по 152-ФЗ)</li>
+                                        <li>Предоставляем DPA (Data Processing Addendum) для B2B клиентов</li>
+                                        <li>Поддерживаем право на удаление данных (GDPR Art. 17)</li>
+                                        <li>Проводим регулярные аудиты безопасности</li>
+                                    </ul>
+                                    <p>Для Enterprise клиентов доступно размещение в приватном облаке или on-premise.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                    
+                    <!-- CTA -->
+                    <section style="text-align: center; margin-top: var(--space-12);">
+                        <p>Не нашли ответ? Напишите нам — ответим в течение пары часов.</p>
+                        <a href="/contact.html" class="btn btn--primary btn--lg" style="margin-top: var(--space-4);">Связаться с поддержкой</a>
+                    </section>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

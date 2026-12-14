@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Политика конфиденциальности AI Tokens Platform">
+    <title>Политика конфиденциальности — AI Tokens Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages/template.css">
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <header class="header" role="banner">
+            <div class="container header__inner">
+                <a href="/" class="header__logo" aria-label="AI Tokens Platform - Главная">
+                    <svg class="header__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="currentColor"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="header__logo-text">AI Tokens</span>
+                </a>
+                
+                <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+                    <ul class="header__nav-list">
+                        <li><a href="/#features" class="header__nav-link">Возможности</a></li>
+                        <li><a href="/#plans" class="header__nav-link">Тарифы</a></li>
+                        <li><a href="/blog.html" class="header__nav-link">Блог</a></li>
+                        <li><a href="/docs.html" class="header__nav-link">Документация</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <a href="/login.html" class="btn btn--ghost header__btn-login" data-auth-button>Вход</a>
+                    <a href="/register.html" class="btn btn--primary header__btn-register" data-auth-button>Регистрация</a>
+                    <div class="dropdown" data-user-menu hidden>
+                        <button class="dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar avatar--sm" data-user-avatar></span>
+                            <span data-user-name></span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <div class="dropdown__menu" role="menu" hidden>
+                            <a href="/dashboard.html" class="dropdown__item" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Дашборд
+                            </a>
+                            <hr class="dropdown__divider">
+                            <button class="dropdown__item dropdown__item--danger" id="btn-logout" role="menuitem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                    <button class="header__mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                        <span class="header__mobile-bar"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="mobile-menu" class="header__mobile-menu" role="navigation" aria-label="Мобильное меню" hidden>
+                <ul class="header__mobile-nav-list">
+                    <li><a href="/#features" class="header__mobile-nav-link">Возможности</a></li>
+                    <li><a href="/#plans" class="header__mobile-nav-link">Тарифы</a></li>
+                    <li><a href="/blog.html" class="header__mobile-nav-link">Блог</a></li>
+                    <li><a href="/docs.html" class="header__mobile-nav-link">Документация</a></li>
+                    <li><hr class="header__mobile-divider"></li>
+                    <li><a href="/login.html" class="header__mobile-nav-link header__mobile-nav-link--primary">Вход</a></li>
+                    <li><a href="/register.html" class="header__mobile-nav-link header__mobile-nav-link--cta">Регистрация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main id="main" role="main">
+            <!-- Page Hero -->
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Хлебные крошки">
+                        <ol class="breadcrumb__list">
+                            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Главная</a></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__separator" aria-hidden="true">/</span></li>
+                            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">Политика конфиденциальности</span></li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-hero__title">Политика конфиденциальности</h2>
+                    <p class="page-hero__description">Как мы собираем, используем и защищаем ваши персональные данные.</p>
+                </div>
+            </section>
+            
+            <!-- Legal Content -->
+            <section class="section">
+                <div class="container container--narrow">
+                    <article class="legal-content">
+                        <p class="effective-date">Последнее обновление: 15 января 2024 года. Версия 1.1</p>
+                        
+                        <section>
+                            <h2>1. Кто мы</h2>
+                            <p>ООО «Ай Токенс Платформ» (ИНН 7700000000, ОГРН 1007700000000), г. Москва, ул. Примерная, д. 1, офис 100 — оператор персональных данных, определяющий цели и способы обработки.</p>
+                            <p>Контакт DPO (Data Protection Officer): <a href="mailto:dpo@ai-tokens.example">dpo@ai-tokens.example</a></p>
+                        </section>
+                        
+                        <section>
+                            <h2>2. Какие данные мы собираем</h2>
+                            <h3>2.1. Данные, которые Вы предоставляете напрямую</h3>
+                            <ul>
+                                <li><strong>При регистрации:</strong> email, имя, пароль (в хешированном виде), страна</li>
+                                <li><strong>При оплате:</strong> платежные данные (обрабатываются платежными провайдерами Stripe/ЮKassa, мы не храним номера карт)</li>
+                                <li><strong>При обращении в поддержку:</strong> история переписки, скриншоты, логи</li>
+                                <li><strong>При заполнении профиля:</strong> аватар, компания, роль, телефон (опционально)</li>
+                            </ul>
+                            
+                            <h3>2.2. Данные, собираемые автоматически</h3>
+                            <ul>
+                                <li><strong>Технические логи:</strong> IP-адрес, User-Agent, время запросов, эндпоинты, статус-коды, объем трафика (хранятся 30 дней)</li>
+                                <li><strong>Данные использования:</strong> модели, токены, latency, ошибки (для биллинга и аналитики)</li>
+                                <li><strong>Cookies:</strong> сессионные (auth), аналитические (с согласия), функциональные</li>
+                            </ul>
+                            
+                            <h3>2.3. Данные от третьих лиц</h3>
+                            <ul>
+                                <li>OAuth провайдеры (Google, GitHub): email, имя, avatar URL (при регистрации через них)</li>
+                                <li>Платежные системы: статус платежа, ID транзакции, маскированный номер карты</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>3. Цели обработки и правовые основания (по GDPR Art. 6 / 152-ФЗ)</h2>
+                            <table class="docs-table">
+                                <thead>
+                                    <tr><th>Цель</th><th>Категории данных</th><th>Правовое основание</th><th>Срок хранения</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Создание и управление аккаунтом</td><td>Email, имя, хеш пароля</td><td>Исполнение договора (Art. 6.1.b)</td><td>Пока аккаунт активен + 30 дней после удаления</td></tr>
+                                    <tr><td>Аутентификация и безопасность</td><td>IP, User-Agent, токены сессии</td><td>Легитимный интерес (Art. 6.1.f)</td><td>90 дней</td></tr>
+                                    <tr><td>Биллинг и платежи</td><td>Платежные данные, история транзакций</td><td>Исполнение договора, закон (налоговый учет)</td><td>5 лет (налоговое законодательство)</td></tr>
+                                    <tr><td>Предоставление API сервиса</td><td>Запросы, токены, метаданные</td><td>Исполнение договора</td><td>30 дней (полные логи), 13 месяцев (агрегаты)</td></tr>
+                                    <tr><td>Техподдержка</td><td>Переписка, логи, скриншоты</td><td>Легитимный интерес</td><td>1 год после закрытия тикета</td></tr>
+                                    <tr><td>Аналитика продукта</td><td>Анонимизированные метрики использования</td><td>Согласие (Art. 6.1.a) / Легитимный интерес</td><td>26 месяцев</td></tr>
+                                    <tr><td>Маркетинг (рассылки)</td><td>Email, имя, план</td><td>Согласие (Art. 6.1.a)</td><td>До отписки</td></tr>
+                                    <tr><td>Соблюдение законов (152-ФЗ, GDPR)</td><td>Все категории по запросу госорганов</td><td>Юридическое обязательство (Art. 6.1.c)</td><td>По требованию закона</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                        
+                        <section>
+                            <h2>4. Важные принципы</h2>
+                            <h3>Мы НЕ используем ваши данные для обучения моделей</h3>
+                            <p>Промпты, загружаемые файлы и ответы моделей <strong>не используются</strong> для дообучения, файн-тюнинга или улучшения каких-либо моделей (ни нашими, ни провайдеров). Данные обрабатываются только для оказания сервиса и биллинга.</p>
+                            
+                            <h3>Локализация данных (152-ФЗ)</h3>
+                            <p>Персональные данные граждан РФ хранятся и обрабатываются на серверах, расположенных в территории РФ (дата-центры Selectel / Yandex Cloud в Москве). Передача за пределы РФ не производится без отдельного согласия.</p>
+                            
+                            <h3>Минимизация данных</h3>
+                            <p>Мы собираем только то, что необходимо для оказания сервиса. Полные тексты запросов/ответов хранятся 30 дней, затем автоматически удаляются или анонимизируются (остаются только счетчики токенов).</p>
+                        </section>
+                        
+                        <section>
+                            <h2>5. Передача третьим лицам</h2>
+                            <p>Мы не продаем и не передаем данные третьим лицам, за исключением:</p>
+                            <ul>
+                                <li><strong>Провайдеры моделей (OpenAI, Anthropic и др.):</strong> только текст запроса для генерации ответа. Провайдеры не получают вашу личность, аккаунт или контекст. У провайдеров свои DPA.</li>
+                                <li><strong>Платежные процессоры (Stripe, ЮKassa):</strong> для обработки платежей по PCI DSS стандартам.</li>
+                                <li><strong>Инфраструктура (AWS, Selectel, Cloudflare):</strong> хостинг, CDN, защита от DDoS — как субоператоры по DPA.</li>
+                                <li><strong>Аналитика (Plausible / PostHog):</strong> только анонимизированные события, с вашего согласия.</li>
+                                <li><strong>Государственные органы:</strong> только по законному основанию (судебный приказ, запрос прокурора).</li>
+                            </ul>
+                            <p>Все субоператоры связаны с нами DPA (Data Processing Addendum), соответствующими GDPR Art. 28 и 152-ФЗ.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>6. Ваши права</h2>
+                            <p>Вы имеете право (GDPR Art. 15-22, 152-ФЗ ст. 18):</p>
+                            <ul>
+                                <li><strong>Доступ:</strong> получить копию своих данных (в дашборде или по запросу)</li>
+                                <li><strong>Исправление:</strong> обновить неточные данные в профиле</li>
+                                <li><strong>Удаление («право на забвение»):</strong> удалить аккаунт и все данные (кроме биллинговых — 5 лет по закону)</li>
+                                <li><strong>Ограничение обработки:</strong> приостановить некритичную обработку</li>
+                                <li><strong>Переносимость:</strong> получить данные в машинно-читаемом формате (JSON/CSV)</li>
+                                <li><strong>Возражение:</strong> против прямого маркетинга и профилирования</li>
+                                <li><strong>Отзыв согласия:</strong> для маркетинга и аналитики в любой момент</li>
+                            </ul>
+                            <p>Для реализации прав напишите на <a href="mailto:privacy@ai-tokens.example">privacy@ai-tokens.example</a> или используйте форму в дашборде. Ответ в течение 30 дней (GDPR) / 10 дней (152-ФЗ).</p>
+                        </section>
+                        
+                        <section>
+                            <h2>7. Cookies и трекинг</h2>
+                            <table class="docs-table">
+                                <thead>
+                                    <tr><th>Категория</th><th>Назначение</th><th>Срок</th><th>Согласие</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Необходимые (auth)</td><td>Сессия, CSRF, refresh token</td><td>Сессия / 30 дней</td><td>Не требуется</td></tr>
+                                    <tr><td>Функциональные</td><td>Настройки UI, язык, тема</td><td>1 год</td><td>Не требуется</td></tr>
+                                    <tr><td>Аналитические</td><td>Plausible/PostHog: метрики посещений</td><td>13 месяцев</td><td>Требуется (баннер)</td></tr>
+                                    <tr><td>Маркетинговые</td><td>UTM, рефералы, конверсии</td><td>90 дней</td><td>Требуется (баннер)</td></tr>
+                                </tbody>
+                            </table>
+                            <p>Управление cookies: настройте в браузере или через наш баннер согласия (значок в углу экрана).</p>
+                        </section>
+                        
+                        <section>
+                            <h2>8. Безопасность данных</h2>
+                            <ul>
+                                <li>Шифрование в покое (AES-256) и в движении (TLS 1.3)</li>
+                                <li>Хеширование паролей: Argon2id</li>
+                                <li>JWT access tokens (15 мин) + httpOnly refresh cookies (30 дней)</li>
+                                <li>API ключи: префикс + хеш (bcrypt), полный ключ показан один раз</li>
+                                <li>Регулярные пентесты, баг-баунти, SOC 2 Type II (в процессе)</li>
+                                <li>Доступ к производственным данным: только по принципу least privilege, MFA, аудит</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>9. Международные передачи</h2>
+                            <p>При использовании моделей провайдеров (OpenAI, Anthropic — США) текст запроса передается на их серверы. Мы:</p>
+                            <ul>
+                                <li>Не передаем персональные идентификаторы (email, имя, IP)</li>
+                                <li>Используем SCC (Standard Contractual Clauses) с провайдерами</li>
+                                <li>Для Enterprise: доступен EU-only routing (модели в EU дата-центрах) и on-premise</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>10. Хранение и удаление</h2>
+                            <ul>
+                                <li>Полные логи запросов: 30 дней → автоудаление</li>
+                                <li>Агрегированная аналитика (без PII): 13 месяцев</li>
+                                <li>Биллинговые записи: 5 лет (налоговый кодекс РФ)</li>
+                                <li>При удалении аккаунта: анкетируемые данные — сразу, технические логи — 30 дней, биллинг — 5 лет</li>
+                            </ul>
+                        </section>
+                        
+                        <section>
+                            <h2>11. Изменения политики</h2>
+                            <p>Обновления публикуются на этой странице с указанием версии и даты. При существенных изменениях уведомляем по email за 30 дней.</p>
+                        </section>
+                        
+                        <section>
+                            <h2>12. Контакты</h2>
+                            <p>DPO / Вопросы по персональным данным: <a href="mailto:dpo@ai-tokens.example">dpo@ai-tokens.example</a></p>
+                            <p>Общие вопросы: <a href="mailto:privacy@ai-tokens.example">privacy@ai-tokens.example</a></p>
+                            <p>Роскомнадзор (для граждан РФ): <a href="https://rkn.gov.ru">rkn.gov.ru</a></p>
+                            <p>Авторитет по защите данных (EU): ваш национальный DPA</p>
+                        </section>
+                    </article>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="AI Tokens Platform - Главная">
+                            <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="currentColor"/>
+                                <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="footer__logo-text">AI Tokens</span>
+                        </a>
+                        <p class="footer__description">Платформа для доступа к лучшим ИИ моделям по подписке или токенам.</p>
+                    </div>
+                    
+                    <nav class="footer__nav" aria-label="Навигация по сайту">
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Продукт</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/#features" class="footer__nav-link">Возможности</a></li>
+                                <li><a href="/#plans" class="footer__nav-link">Тарифы</a></li>
+                                <li><a href="/docs.html" class="footer__nav-link">API Документация</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Компания</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/about.html" class="footer__nav-link">О нас</a></li>
+                                <li><a href="/blog.html" class="footer__nav-link">Блог</a></li>
+                                <li><a href="/contact.html" class="footer__nav-link">Контакты</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Ресурсы</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/guides.html" class="footer__nav-link">Гайды</a></li>
+                                <li><a href="/community.html" class="footer__nav-link">Сообщество</a></li>
+                                <li><a href="/faq.html" class="footer__nav-link">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__nav-col">
+                            <h4 class="footer__nav-title">Правовое</h4>
+                            <ul class="footer__nav-list">
+                                <li><a href="/terms.html" class="footer__nav-link">Условия использования</a></li>
+                                <li><a href="/privacy.html" class="footer__nav-link">Политика конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2024 AI Tokens Platform. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
