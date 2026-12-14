@@ -530,21 +530,25 @@ document.getElementById('modal-create-key')?.addEventListener('click', (e) => {
 
 document.getElementById('form-create-key')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  
+
   const form = e.target;
   const submitBtn = form.querySelector('button[type="submit"]');
   const formData = new FormData(form);
-  
+
   submitBtn.disabled = true;
   submitBtn.textContent = 'Создание...';
-  
+
   try {
+    const expiresInDays = parseInt(formData.get('expires_in_days')) || 0;
+    const rateLimited = formData.has('rate_limited');
+
     const data = {
       name: formData.get('name'),
-      expires_in_days: parseInt(formData.get('expires_in_days')) || 0,
-      rate_limited: formData.has('rate_limited')
+      expires_at: expiresInDays > 0 ? new Date(Date.now() + expiresInDays * 24 * 60 * 60 * 1000).toISOString() : null,
+      rate_limit_rpm: rateLimited ? 60 : null,
+      rate_limit_rpd: rateLimited ? 86400 : null
     };
-    
+
     const result = await api.createApiKey(data);
     
     closeCreateKeyModal();

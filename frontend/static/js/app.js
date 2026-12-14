@@ -786,6 +786,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   initDropdowns();
   initTabs();
 
+  // Logout button handler
+  document.getElementById('btn-logout')?.addEventListener('click', () => {
+    api.logout();
+  });
+  document.getElementById('btn-logout-mobile')?.addEventListener('click', () => {
+    api.logout();
+  });
+
   // Initialize auth state
   await initAuth();
 
