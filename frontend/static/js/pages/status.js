@@ -2,7 +2,7 @@
  * Status Page - Service status dashboard
  */
 
-import { API } from '../app.js';
+import { api } from '../app.js';
 
 const SERVICES = [
     { id: 'api', name: 'API', description: 'REST API для работы с моделями', group: 'Core' },

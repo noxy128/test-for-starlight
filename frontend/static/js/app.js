@@ -646,6 +646,10 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function copyToClipboard(text) {
+  return navigator.clipboard.writeText(text);
+}
+
 // ========================================
 // Loading States
 // ========================================
@@ -790,4 +794,4 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // Export for module usage
-export { api, state, showToast, showLoading, hideLoading, serializeForm, setFormErrors, clearFormErrors, formatNumber, formatCurrency, formatDate, formatRelativeTime, debounce, throttle };
+export { api, state, showToast, showLoading, hideLoading, serializeForm, setFormErrors, clearFormErrors, formatNumber, formatCurrency, formatDate, formatRelativeTime, escapeHtml, copyToClipboard, debounce, throttle };
