@@ -5,7 +5,7 @@ from typing import Optional, List
 from fastapi import APIRouter, Depends, Query, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_, desc
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 
 from app.auth.dependencies import get_current_user
 from app.database import get_async_session
@@ -144,6 +144,14 @@ class UpdateProfileRequest(BaseModel):
 class ChangePasswordRequest(BaseModel):
     current_password: str
     new_password: str
+    new_password_confirm: str
+
+    @field_validator('new_password_confirm')
+    @classmethod
+    def passwords_match(cls, v, info):
+        if 'new_password' in info.data and v != info.data['new_password']:
+            raise ValueError('Passwords do not match')
+        return v
 
 
 class NotificationPreferencesRequest(BaseModel):
@@ -749,12 +757,12 @@ async def change_password(
     db: AsyncSession = Depends(get_async_session),
 ):
     """Change user password."""
-    from app.auth.utils import verify_password, get_password_hash
+    from app.auth.utils import verify_password, hash_password
 
     if not verify_password(data.current_password, current_user.hashed_password):
         raise HTTPException(status_code=400, detail="Current password is incorrect")
 
-    current_user.hashed_password = get_password_hash(data.new_password)
+    current_user.hashed_password = hash_password(data.new_password)
     await db.commit()
 
     return {"message": "Password changed successfully"}
