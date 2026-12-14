@@ -148,8 +148,8 @@ async def register(
         email=data.email,
         hashed_password=hashed_password,
         full_name=data.full_name,
-        status=UserStatus.PENDING_VERIFICATION,
-        is_verified=False,
+        status=UserStatus.ACTIVE,
+        is_verified=True,
     )
     db.add(user)
     await db.flush()
